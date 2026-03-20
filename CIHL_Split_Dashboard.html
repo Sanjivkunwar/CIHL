@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Capital India Home Loans — Board Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy2: #1A2E45;
+    --teal: #0F7B8B;
+    --teal2: #13A3B8;
+    --gold: #C9930A;
+    --gold2: #F0B429;
+    --cream: #F8F4EE;
+    --white: #FFFFFF;
+    --red: #C0392B;
+    --green: #0A7A5A;
+    --green2: #12B981;
+    --slate: #374151;
+    --muted: #94A3B8;
+    --card-bg: #FFFFFF;
+    --page-bg: #FFFFFF;
+    --border: #E2E8F0;
+    --shadow: 0 4px 24px rgba(13,27,42,0.10);
+    --shadow-lg: 0 8px 40px rgba(13,27,42,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+    background: var(--page-bg);
+    color: var(--slate);
+    min-height: unset;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    flex-shrink: 0;
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-logo {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--teal), var(--teal2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: white;
+  }
+  .brand-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: white; letter-spacing: 0.3px;
+  }
+  .brand-text p {
+    font-size: 11px; color: var(--muted);
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-top: 1px;
+  }
+  .header-meta {
+    display: flex; align-items: center; gap: 24px;
+  }
+  .header-badge {
+    background: rgba(15,123,139,0.25);
+    border: 1px solid var(--teal);
+    color: var(--teal2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .header-date {
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-bar {
+    background: var(--navy2);
+    padding: 0 32px;
+    display: flex; gap: 0;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 12px 20px;
+    font-size: 12px; font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+    font-size: 11px;
+  }
+  .nav-tab:hover { color: var(--teal2); }
+  .nav-tab.active {
+    color: var(--gold2);
+    border-bottom-color: var(--gold2);
+  }
+
+  /* ── MAIN ── */
+  .main { padding: 28px 32px; }
+
+  /* ── SECTION ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 13px; color: var(--muted);
+    margin-bottom: 24px;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+  }
+
+  /* ── KPI GRID ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    border-top: 4px solid var(--teal);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .kpi-card.gold { border-top-color: var(--gold); }
+  .kpi-card.red { border-top-color: var(--red); }
+  .kpi-card.green { border-top-color: var(--green2); }
+  .kpi-card.navy { border-top-color: var(--navy2); }
+  .kpi-label {
+    font-size: 11px; font-weight: 600;
+    color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.8px; margin-bottom: 8px;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+  }
+  .kpi-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .kpi-sub {
+    font-size: 11px; color: var(--muted);
+    margin-top: 4px;
+  }
+  .kpi-change {
+    font-size: 12px; font-weight: 600;
+    margin-top: 6px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .kpi-change.up { color: var(--green); }
+  .kpi-change.down { color: var(--red); }
+  .kpi-bg-icon {
+    position: absolute; right: 14px; bottom: 10px;
+    font-size: 40px; opacity: 0.06; line-height: 1;
+  }
+
+  /* ── CHART GRID ── */
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .chart-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .chart-full {
+    grid-column: 1 / -1;
+  }
+  .chart-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+  }
+  .chart-card h3 {
+    font-size: 14px; font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .chart-card p {
+    font-size: 11px; color: var(--muted);
+    margin-bottom: 16px;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+  }
+  .chart-wrap { position: relative; height: 220px; }
+  .chart-wrap-lg { position: relative; height: 260px; }
+  .chart-wrap-sm { position: relative; height: 180px; }
+
+  /* ── TABLE ── */
+  .table-card {
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+  .table-card h3 {
+    font-size: 14px; font-weight: 600;
+    color: var(--navy); margin-bottom: 4px;
+  }
+  .table-card p {
+    font-size: 11px; color: var(--muted);
+    margin-bottom: 16px;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    background: var(--navy);
+    color: white;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+    letter-spacing: 0.5px;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+    white-space: nowrap;
+  }
+  thead th:first-child { text-align: left; }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:hover { background: #F8FAFC; }
+  tbody td {
+    padding: 9px 14px;
+    font-size: 12px;
+    text-align: right;
+    color: var(--slate);
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+    white-space: nowrap;
+  }
+  tbody td:first-child {
+    text-align: left;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .neg { color: var(--red) !important; }
+  .pos { color: var(--green) !important; }
+  .bold { font-weight: 700 !important; background: #F0F6FF; }
+
+  /* ── TWO COL LAYOUT ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+  /* ── PROGRESS BAR ── */
+  .progress-item { margin-bottom: 14px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 12px;
+  }
+  .progress-label span:first-child { color: var(--slate); font-weight: 500; }
+  .progress-label span:last-child { color: var(--navy); font-weight: 700; font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif; }
+  .progress-bar {
+    height: 8px; border-radius: 4px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--teal2));
+    transition: width 1s ease;
+  }
+  .progress-fill.gold { background: linear-gradient(90deg, var(--gold), var(--gold2)); }
+  .progress-fill.red { background: linear-gradient(90deg, #C0392B, #E74C3C); }
+  .progress-fill.green { background: linear-gradient(90deg, var(--green), var(--green2)); }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: linear-gradient(135deg, var(--navy), var(--navy2));
+    color: white;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+  .highlight-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700;
+    margin-bottom: 12px; color: var(--gold2);
+  }
+  .highlight-row {
+    display: flex; gap: 32px; flex-wrap: wrap;
+  }
+  .highlight-item { min-width: 130px; }
+  .highlight-item .h-label {
+    font-size: 10px; color: #94A3B8;
+    text-transform: uppercase; letter-spacing: 1px;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+    margin-bottom: 4px;
+  }
+  .highlight-item .h-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: white;
+  }
+  .highlight-item .h-sub { font-size: 11px; color: #64748B; margin-top: 2px; }
+
+  /* ── ECL STAGE BADGES ── */
+  .stage-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-top: 12px;
+  }
+  .stage-badge {
+    border-radius: 10px; padding: 14px 16px;
+    text-align: center;
+  }
+  .stage-badge.s1 { background: #E8F8F2; border: 1px solid #0A7A5A; }
+  .stage-badge.s2 { background: #FFF8E8; border: 1px solid var(--gold); }
+  .stage-badge.s3 { background: #FEE8E8; border: 1px solid var(--red); }
+  .stage-badge .sb-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif; }
+  .stage-badge.s1 .sb-label { color: var(--green); }
+  .stage-badge.s2 .sb-label { color: var(--gold); }
+  .stage-badge.s3 .sb-label { color: var(--red); }
+  .stage-badge .sb-val { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--navy); }
+  .stage-badge .sb-sub { font-size: 10px; color: var(--muted); margin-top: 2px; font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy);
+    color: var(--muted);
+    text-align: center;
+    padding: 16px 32px;
+    font-size: 11px;
+    font-family: 'Aptos', 'Aptos Narrow', Calibri, sans-serif;
+    margin-top: 40px;
+    border-top: 2px solid var(--gold);
+  }
+  .footer span { color: var(--gold2); }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* ── INFO NOTE ── */
+  .info-note {
+    background: #EFF8FF;
+    border-left: 4px solid var(--teal);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 12px;
+    color: var(--slate);
+    margin-bottom: 20px;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--border); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    .main { padding: 16px; }
+    .chart-grid, .two-col, .three-col, .chart-grid-3 { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .highlight-row { gap: 16px; }
+    .header-inner { padding: 12px 16px; }
+    .nav-bar { padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">CI</div>
+      <div class="brand-text">
+        <h1>Capital India Home Loans Limited</h1>
+        <p>Board Financial Dashboard · Confidential</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="header-badge">HFC · RBI Regulated</span>
+      <span class="header-date" id="live-date"></span>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <div class="nav-tab active" onclick="showSection('overview')">📊 Overview</div>
+    <div class="nav-tab" onclick="showSection('pnl')">📈 P&amp;L Statement</div>
+    <div class="nav-tab" onclick="showSection('balance')">🏦 Balance Sheet</div>
+    <div class="nav-tab" onclick="showSection('loans')">📋 Loan Book</div>
+    <div class="nav-tab" onclick="showSection('risk')">🛡️ Risk &amp; ECL</div>
+    <div class="nav-tab" onclick="showSection('regulatory')">⚖️ Regulatory</div>
+    <div class="nav-tab" onclick="showSection('cashflow')">💧 Cash Flow</div>
+  </div>
+</div>
+
+
+<!-- SPLIT SCREEN LAYOUT STYLES -->
+<style>
+/* Override body for split layout */
+body { overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+
+/* SPLIT CONTAINER */
+.split-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0; /* flex child fills remaining space */
+}
+
+/* LEFT — DASHBOARD PANEL */
+.dash-pane {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #FFFFFF;
+  border-right: 2px solid #E2E8F0;
+  position: relative;
+  transition: flex 0.3s ease;
+}
+.dash-pane::-webkit-scrollbar { width: 5px; }
+.dash-pane::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+
+/* RIGHT — CHAT PANE */
+.chat-pane {
+  width: 380px;
+  min-width: 380px;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid #E2E8F0;
+}
+
+/* CHAT PANE HEADER */
+.chat-pane-head {
+  background: linear-gradient(135deg, #0D1B2A, #1A2E45);
+  padding: 14px 18px;
+  border-bottom: 2.5px solid #C9930A;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.chat-pane-head-l { display: flex; align-items: center; gap: 11px; }
+.chat-pane-av {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #0F7B8B, #13A3B8);
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+}
+.chat-pane-title { font-size: 13px; font-weight: 700; color: #fff; font-family: Calibri, sans-serif; }
+.chat-pane-sub { font-size: 10px; color: #94A3B8; margin-top:1px; font-family: Calibri, sans-serif; display:flex; align-items:center; gap:4px; }
+.cpd-live { width:6px; height:6px; background:#12B981; border-radius:50%; animation:blk 2s infinite; }
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* CONTEXT PANEL — shows what dashboard is showing */
+.context-bar {
+  background: #EFF8FF;
+  border-bottom: 1px solid #BFDBFE;
+  padding: 8px 14px;
+  font-size: 11px;
+  color: #1D4ED8;
+  font-family: Calibri, sans-serif;
+  display: flex; align-items: center; gap: 6px;
+  flex-shrink: 0;
+  min-height: 34px;
+}
+.context-bar.active { background: #ECFDF5; border-color: #6EE7B7; color: #065F46; }
+.context-bar .ctx-icon { font-size: 14px; }
+
+/* QUICK CHIPS */
+.chat-pane-chips {
+  padding: 9px 12px 7px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  flex-shrink: 0;
+}
+.cpc-lbl { font-size: 9.5px; color: #94A3B8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-family: Calibri, sans-serif; font-weight: 700; }
+.cpc-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cpc-chip {
+  background: #fff; border: 1px solid #CBD5E1; color: #374151;
+  font-size: 10.5px; padding: 3px 9px; border-radius: 20px;
+  cursor: pointer; font-family: Calibri, sans-serif;
+  transition: all .15s; white-space: nowrap;
+}
+.cpc-chip:hover { background: #0F7B8B; border-color: #0F7B8B; color: #fff; }
+
+/* MESSAGES */
+.chat-pane-msgs {
+  flex: 1; overflow-y: auto; padding: 12px 12px 6px;
+  display: flex; flex-direction: column; gap: 9px;
+  scroll-behavior: smooth;
+}
+.chat-pane-msgs::-webkit-scrollbar { width: 3px; }
+.chat-pane-msgs::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 2px; }
+
+.pmrow { display: flex; gap: 7px; align-items: flex-start; }
+.pmrow.user { flex-direction: row-reverse; }
+.pmav { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+.pmrow.bot .pmav { background: linear-gradient(135deg,#0F7B8B,#13A3B8); }
+.pmrow.user .pmav { background: linear-gradient(135deg,#0D1B2A,#1A2E45); color:#fff; font-size:9px; font-weight:800; font-family:Calibri,sans-serif; }
+.pmbub { max-width: 84%; padding: 8px 12px; border-radius: 13px; font-size: 12px; line-height: 1.55; font-family: Calibri, sans-serif; word-break: break-word; }
+.pmrow.bot .pmbub { background: #fff; color: #1E293B; border-bottom-left-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border: 1px solid #E2E8F0; }
+.pmrow.user .pmbub { background: linear-gradient(135deg,#0D1B2A,#1A2E45); color: #fff; border-bottom-right-radius: 3px; }
+.pmbub b, .pmbub strong { color: #0F7B8B; font-weight: 700; }
+.pmrow.user .pmbub b, .pmrow.user .pmbub strong { color: #F0B429; }
+.pmtime { font-size: 9.5px; color: #94A3B8; margin-top: 2px; font-family: Calibri, sans-serif; }
+.pmrow.user .pmtime { text-align: right; }
+
+/* TYPING */
+.ptrow { display: flex; gap: 7px; align-items: center; }
+.ptdots { background: #fff; padding: 9px 13px; border-radius: 13px; border-bottom-left-radius: 3px; display: flex; gap: 4px; align-items: center; border: 1px solid #E2E8F0; }
+.ptdots span { width: 6px; height: 6px; background: #94A3B8; border-radius: 50%; animation: ptd 1.2s infinite; }
+.ptdots span:nth-child(2){animation-delay:.2s}
+.ptdots span:nth-child(3){animation-delay:.4s}
+@keyframes ptd{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+/* INPUT */
+.chat-pane-inp {
+  padding: 10px 12px; border-top: 1px solid #E2E8F0;
+  background: #fff; display: flex; gap: 7px; align-items: flex-end; flex-shrink: 0;
+}
+.cpinp {
+  flex: 1; border: 1.5px solid #E2E8F0; border-radius: 9px;
+  padding: 8px 11px; font-size: 12px; font-family: Calibri, sans-serif;
+  color: #1E293B; resize: none; outline: none; max-height: 80px;
+  line-height: 1.4; background: #F8FAFC; transition: border-color .2s;
+}
+.cpinp:focus { border-color: #0F7B8B; background: #fff; }
+.cpinp::placeholder { color: #94A3B8; }
+.cpsend {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #0F7B8B, #0D1B2A);
+  border: none; border-radius: 9px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: transform .15s, box-shadow .15s;
+}
+.cpsend:hover { transform: scale(1.06); box-shadow: 0 4px 12px rgba(15,123,139,.4); }
+.cpsend:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.cpsend svg { width: 16px; height: 16px; fill: #fff; }
+.chat-pane-disc { text-align: center; font-size: 9.5px; color: #94A3B8; padding: 4px 12px 8px; background: #fff; font-family: Calibri, sans-serif; flex-shrink: 0; }
+
+/* DASHBOARD HIGHLIGHT ANIMATIONS */
+.dash-highlight {
+  animation: dashHL 1.5s ease;
+  border-radius: 14px;
+}
+@keyframes dashHL {
+  0% { box-shadow: 0 0 0 0 rgba(15,123,139,0); }
+  30% { box-shadow: 0 0 0 6px rgba(15,123,139,0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(15,123,139,0); }
+}
+
+/* SPOTLIGHT — dims everything except focused area */
+.dash-spotlight {
+  position: relative; z-index: 2;
+}
+.spotlight-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.18);
+  z-index: 1; pointer-events: none;
+  opacity: 0; transition: opacity .3s;
+}
+.spotlight-overlay.on { opacity: 1; }
+
+/* DYNAMIC KPI PANEL — appears in dashboard when chatbot answers */
+/* DYNAMIC VISUAL PANEL */
+.dyn-panel {
+  margin: 0 0 0 0;
+  display: none;
+  animation: slideIn .38s cubic-bezier(.22,1,.36,1);
+  border-bottom: 3px solid #E2E8F0;
+  background: #fff;
+}
+.dyn-panel.visible { display: block; }
+@keyframes slideIn { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+
+/* Panel header bar */
+.dyn-panel-head {
+  background: linear-gradient(135deg,#0D1B2A,#1A2E45);
+  padding: 11px 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 2px solid #C9930A;
+}
+.dyn-panel-head h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px; font-weight: 700; color: #F0B429;
+  display: flex; align-items: center; gap: 8px; margin: 0;
+}
+.dyn-panel-close {
+  background: none; border: none; color: #94A3B8;
+  cursor: pointer; font-size: 16px; padding: 2px 6px;
+  border-radius: 4px; transition: color .15s;
+}
+.dyn-panel-close:hover { color: #fff; }
+
+/* KPI row */
+.dyn-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0;
+  border-bottom: 1px solid #E2E8F0;
+}
+.dyn-kpi-cell {
+  padding: 12px 16px;
+  border-right: 1px solid #E2E8F0;
+  position: relative;
+}
+.dyn-kpi-cell:last-child { border-right: none; }
+.dyn-kpi-cell::before {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: #0F7B8B;
+}
+.dyn-kpi-cell.gold::before { background: #C9930A; }
+.dyn-kpi-cell.red::before { background: #C0392B; }
+.dyn-kpi-cell.green::before { background: #12B981; }
+.dyn-kpi-cell .dk-lbl { font-size: 9px; color: #94A3B8; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 3px; font-family: Calibri,sans-serif; font-weight: 700; }
+.dyn-kpi-cell .dk-val { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: #0D1B2A; line-height: 1; }
+.dyn-kpi-cell .dk-sub { font-size: 9.5px; color: #94A3B8; margin-top: 3px; font-family: Calibri,sans-serif; }
+
+/* Chart area */
+.dyn-chart-area {
+  padding: 16px 20px 18px;
+  background: #FAFBFC;
+}
+.dyn-chart-row {
+  display: grid;
+  gap: 14px;
+}
+.dyn-chart-row.cols-1 { grid-template-columns: 1fr; }
+.dyn-chart-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.dyn-chart-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.dyn-chart-box {
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 16px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+.dyn-chart-box h5 {
+  font-size: 11.5px; font-weight: 700; color: #0D1B2A;
+  margin-bottom: 2px; font-family: Calibri,sans-serif;
+}
+.dyn-chart-box p {
+  font-size: 10px; color: #94A3B8;
+  margin-bottom: 10px; font-family: Calibri,sans-serif;
+}
+.dyn-chart-wrap { position: relative; height: 160px; }
+.dyn-chart-wrap.tall { height: 200px; }
+
+/* REMOVE OLD MAIN PADDING */
+.main { padding: 22px 28px; }
+
+/* Responsive */
+@media(max-width: 900px) {
+  .split-body { flex-direction: column; }
+  .chat-pane { width: 100%; min-width: unset; height: 340px; border-left: none; border-top: 2px solid #E2E8F0; }
+  body { overflow: auto; height: auto; }
+  .dash-pane { height: auto; overflow: visible; }
+}
+</style>
+
+<!-- SPLIT BODY WRAPPER OPEN -->
+<div class="split-body">
+<div class="dash-pane" id="dashPane">
+<!-- DYNAMIC VISUAL PANEL -->
+<div class="dyn-panel" id="dynPanel">
+  <div class="dyn-panel-head">
+    <h4 id="dynPanelTitle">📊 Analysis</h4>
+    <button class="dyn-panel-close" onclick="closeDynPanel()">✕</button>
+  </div>
+  <div class="dyn-kpi-row" id="dynKpiRow"></div>
+  <div class="dyn-chart-area">
+    <div class="dyn-chart-row" id="dynChartRow"></div>
+  </div>
+</div>
+<div class="main">
+
+<!-- ═══════════════════════════════════════════
+     SECTION 1: OVERVIEW
+═══════════════════════════════════════════ -->
+<div class="section active" id="section-overview">
+  <div class="section-title">Executive Overview</div>
+  <div class="section-sub">YTD December 31, 2025 · All figures in ₹ Lakhs unless stated</div>
+
+  <!-- Highlight Banner -->
+  <div class="highlight-box">
+    <h3>📌 Key Snapshot — December 2025</h3>
+    <div class="highlight-row">
+      <div class="highlight-item">
+        <div class="h-label">Loan Book (Gross)</div>
+        <div class="h-val">₹391.88 Cr</div>
+        <div class="h-sub">As at Dec 31, 2025</div>
+      </div>
+      <div class="highlight-item">
+        <div class="h-label">Total Assets</div>
+        <div class="h-val">₹561.24 Cr</div>
+        <div class="h-sub">Dec 31, 2025</div>
+      </div>
+      <div class="highlight-item">
+        <div class="h-label">YTD Interest Income</div>
+        <div class="h-val">₹4,236.88 L</div>
+        <div class="h-sub">Apr–Dec 2025</div>
+      </div>
+      <div class="highlight-item">
+        <div class="h-label">CRAR</div>
+        <div class="h-val">54.61%</div>
+        <div class="h-sub">Well above 15% minimum</div>
+      </div>
+      <div class="highlight-item">
+        <div class="h-label">FY25 PAT (Full Year)</div>
+        <div class="h-val">₹278.26 L</div>
+        <div class="h-sub">Year ended Mar 31, 2025</div>
+      </div>
+      <div class="highlight-item">
+        <div class="h-label">Equity Capital</div>
+        <div class="h-val">₹256.89 Cr</div>
+        <div class="h-sub">Post rights issue Dec 25</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Net Loan Book</div>
+      <div class="kpi-value">₹383.64 Cr</div>
+      <div class="kpi-sub">Net of ECL provision ₹636.5 L</div>
+      <div class="kpi-change down">▼ vs ₹396.75 Cr (Mar 25)</div>
+      <div class="kpi-bg-icon">🏠</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">YTD Revenue (Apr–Dec 25)</div>
+      <div class="kpi-value">₹4,778.68 L</div>
+      <div class="kpi-sub">Total income incl. other income</div>
+      <div class="kpi-change up">▲ vs ₹7,454.83 L (FY25)</div>
+      <div class="kpi-bg-icon">💰</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">YTD PAT (Apr–Dec 25)</div>
+      <div class="kpi-value">-₹1,793.78 L</div>
+      <div class="kpi-sub">Loss due to high employee costs</div>
+      <div class="kpi-change down">▼ vs +₹278.26 L (FY25)</div>
+      <div class="kpi-bg-icon">📉</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">CRAR (Capital Adequacy)</div>
+      <div class="kpi-value">54.61%</div>
+      <div class="kpi-sub">Regulatory min: 15% | Tier 1: 53.79%</div>
+      <div class="kpi-change up">✓ Highly Adequate</div>
+      <div class="kpi-bg-icon">🛡️</div>
+    </div>
+    <div class="kpi-card navy">
+      <div class="kpi-label">Total Borrowings</div>
+      <div class="kpi-value">₹236.95 Cr</div>
+      <div class="kpi-sub">Predominantly term loans</div>
+      <div class="kpi-change down">▼ from ₹311.39 Cr (Mar 25)</div>
+      <div class="kpi-bg-icon">🏛️</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ECL Provision (Stage 1–3)</div>
+      <div class="kpi-value">₹636.5 L</div>
+      <div class="kpi-sub">Stage 3 NPA: ₹275 L</div>
+      <div class="kpi-change up">▲ from ₹642 L (Mar 25)</div>
+      <div class="kpi-bg-icon">⚠️</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Finance Costs (YTD)</div>
+      <div class="kpi-value">₹2,235.79 L</div>
+      <div class="kpi-sub">46.8% of total revenue</div>
+      <div class="kpi-change down">▼ vs ₹3,491.08 L (FY25)</div>
+      <div class="kpi-bg-icon">💳</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Employee Costs (YTD)</div>
+      <div class="kpi-value">₹2,814.35 L</div>
+      <div class="kpi-sub">58.9% of total revenue — key driver of loss</div>
+      <div class="kpi-change down">▲ High — watch closely</div>
+      <div class="kpi-bg-icon">👥</div>
+    </div>
+  </div>
+
+  <!-- Charts Row 1 -->
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>Monthly Interest Income — FY2025–26</h3>
+      <p>Apr 2025 to Dec 2025 (₹ Lakhs per month)</p>
+      <div class="chart-wrap">
+        <canvas id="chart-monthly-interest"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Monthly PAT Trend — FY2025–26</h3>
+      <p>Cumulative Profit/(Loss) after tax (₹ Lakhs)</p>
+      <div class="chart-wrap">
+        <canvas id="chart-monthly-pat"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Row 2 -->
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>Revenue vs Expenses — YTD Monthly</h3>
+      <p>Cumulative income vs total expenses (₹ Lakhs)</p>
+      <div class="chart-wrap">
+        <canvas id="chart-rev-exp"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Loan Book Movement</h3>
+      <p>Gross loan book by month (₹ Lakhs)</p>
+      <div class="chart-wrap">
+        <canvas id="chart-loan-trend"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 2: P&L
+═══════════════════════════════════════════ -->
+<div class="section" id="section-pnl">
+  <div class="section-title">Profit & Loss Statement</div>
+  <div class="section-sub">Cumulative YTD · Apr 2025 to Dec 2025 · ₹ Lakhs</div>
+
+  <div class="info-note">📌 P&L figures are <strong>cumulative YTD</strong>. Monthly incremental income = difference between consecutive months. FY2024–25 full year audited figures shown for comparison.</div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>Revenue Breakdown — Dec 2025 YTD</h3>
+      <p>Composition of total revenue (₹4,778.68 L)</p>
+      <div class="chart-wrap">
+        <canvas id="chart-rev-donut"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Expense Breakdown — Dec 2025 YTD</h3>
+      <p>Composition of total expenses (₹6,314.19 L)</p>
+      <div class="chart-wrap">
+        <canvas id="chart-exp-donut"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:20px">
+    <h3>Monthly PBT Movement</h3>
+    <p>Profit before tax — cumulative by month (₹ Lakhs)</p>
+    <div class="chart-wrap-lg">
+      <canvas id="chart-pbt-bar"></canvas>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <h3>Condensed P&L Statement</h3>
+    <p>All figures ₹ Lakhs · Cumulative YTD</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Particulars</th>
+          <th>Apr-25</th>
+          <th>May-25</th>
+          <th>Jun-25</th>
+          <th>Jul-25</th>
+          <th>Aug-25</th>
+          <th>Sep-25</th>
+          <th>Oct-25</th>
+          <th>Nov-25</th>
+          <th>Dec-25</th>
+          <th>FY25 Full</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Interest Income</td>
+          <td>445.55</td><td>924.48</td><td>1,382.98</td><td>1,821.57</td>
+          <td>2,287.90</td><td>2,740.70</td><td>3,232.14</td><td>3,707.88</td>
+          <td class="bold">4,236.88</td><td>5,968.52</td>
+        </tr>
+        <tr>
+          <td>Fees & Commission</td>
+          <td>39.90</td><td>64.88</td><td>88.26</td><td>115.91</td>
+          <td>144.12</td><td>171.30</td><td>198.86</td><td>222.03</td>
+          <td class="bold">246.67</td><td>508.01</td>
+        </tr>
+        <tr>
+          <td>Other Income</td>
+          <td>5.80</td><td>241.52</td><td>244.42</td><td>248.66</td>
+          <td>251.21</td><td>261.79</td><td>268.18</td><td>276.90</td>
+          <td class="bold">295.13</td><td>978.45</td>
+        </tr>
+        <tr class="bold">
+          <td>Total Revenue</td>
+          <td>491.25</td><td>1,230.88</td><td>1,715.66</td><td>2,186.14</td>
+          <td>2,683.26</td><td>3,173.79</td><td>3,699.18</td><td>4,205.79</td>
+          <td>4,778.68</td><td>7,454.83</td>
+        </tr>
+        <tr>
+          <td>Finance Costs</td>
+          <td>273.77</td><td>550.34</td><td>808.02</td><td>1,060.37</td>
+          <td>1,317.11</td><td>1,542.50</td><td>1,772.08</td><td>1,982.51</td>
+          <td class="bold">2,235.79</td><td>3,491.08</td>
+        </tr>
+        <tr>
+          <td>Employee Costs</td>
+          <td>196.06</td><td>435.81</td><td>566.34</td><td>769.72</td>
+          <td>1,104.83</td><td>1,767.78</td><td>2,110.50</td><td>2,447.59</td>
+          <td class="bold">2,814.35</td><td>2,335.78</td>
+        </tr>
+        <tr>
+          <td>Impairment (ECL)</td>
+          <td>0</td><td>0</td><td>0</td><td>0</td>
+          <td>135.28</td><td>230.23</td><td>245.28</td><td>245.30</td>
+          <td class="bold">277.15</td><td>110.37</td>
+        </tr>
+        <tr>
+          <td>Other Expenses</td>
+          <td>122.25</td><td>244.75</td><td>341.30</td><td>351.72</td>
+          <td>330.68</td><td>581.84</td><td>700.14</td><td>809.71</td>
+          <td class="bold">986.90</td><td>1,033.05</td>
+        </tr>
+        <tr class="bold">
+          <td>Total Expenses</td>
+          <td>534.08</td><td>1,154.09</td><td>1,623.13</td><td>2,181.83</td>
+          <td>2,887.88</td><td>4,122.60</td><td>4,827.67</td><td>5,484.87</td>
+          <td>6,314.19</td><td>7,153.37</td>
+        </tr>
+        <tr>
+          <td>PBT</td>
+          <td class="neg">-42.83</td><td>76.79</td><td>92.53</td><td>4.48</td>
+          <td class="neg">-204.45</td><td class="neg">-948.25</td>
+          <td class="neg">-1,127.76</td><td class="neg">-1,278.06</td>
+          <td class="bold neg">-1,535.51</td><td>301.46</td>
+        </tr>
+        <tr class="bold">
+          <td>PAT</td>
+          <td class="neg">-80.96</td><td>5.38</td><td>12.41</td><td class="neg">-57.73</td>
+          <td class="neg">-252.13</td><td class="neg">-1,282.91</td>
+          <td class="neg">-1,435.27</td><td class="neg">-1,563.23</td>
+          <td class="neg bold">-1,793.78</td><td>278.26</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Cost ratio analysis -->
+  <div class="two-col">
+    <div class="chart-card">
+      <h3>Cost Ratios vs Revenue (Dec 2025 YTD)</h3>
+      <p>As % of Total Revenue</p>
+      <div style="margin-top:16px">
+        <div class="progress-item">
+          <div class="progress-label"><span>Finance Costs</span><span>46.8%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:46.8%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Employee Costs</span><span>58.9%</span></div>
+          <div class="progress-bar"><div class="progress-fill red" style="width:58.9%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Impairment (ECL)</span><span>5.8%</span></div>
+          <div class="progress-bar"><div class="progress-fill gold" style="width:5.8%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Other Expenses</span><span>20.7%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:20.7%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Total Cost Ratio</span><span>132.1%</span></div>
+          <div class="progress-bar"><div class="progress-fill red" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>EPS Trend (₹ per share)</h3>
+      <p>Basic EPS — cumulative YTD by month</p>
+      <div class="chart-wrap">
+        <canvas id="chart-eps"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 3: BALANCE SHEET
+═══════════════════════════════════════════ -->
+<div class="section" id="section-balance">
+  <div class="section-title">Balance Sheet</div>
+  <div class="section-sub">As at December 31, 2025 · ₹ Lakhs</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Assets</div>
+      <div class="kpi-value">₹561.24 Cr</div>
+      <div class="kpi-sub">56,123.89 Lakhs</div>
+      <div class="kpi-change up">▲ from ₹467.79 Cr (Mar 25)</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Equity Share Capital</div>
+      <div class="kpi-value">₹256.89 Cr</div>
+      <div class="kpi-sub">25,689.15 Lakhs (post rights issue)</div>
+      <div class="kpi-change up">▲ from ₹155.28 Cr (Mar 25)</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Total Borrowings</div>
+      <div class="kpi-value">₹236.95 Cr</div>
+      <div class="kpi-sub">23,695.23 Lakhs</div>
+      <div class="kpi-change up">▼ from ₹311.39 Cr (Mar 25)</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Net Worth (Total Equity)</div>
+      <div class="kpi-value">₹304.85 Cr</div>
+      <div class="kpi-sub">Share capital + other equity</div>
+      <div class="kpi-change up">▲ from ₹148.58 Cr (Mar 25)</div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>Asset Composition — Dec 2025</h3>
+      <p>Breakdown of ₹56,123.89 L total assets</p>
+      <div class="chart-wrap">
+        <canvas id="chart-asset-donut"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Liability & Equity Composition</h3>
+      <p>Funding structure as at Dec 2025</p>
+      <div class="chart-wrap">
+        <canvas id="chart-liab-donut"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:20px">
+    <h3>Total Assets & Net Worth Trend</h3>
+    <p>Monthly movement (₹ Lakhs)</p>
+    <div class="chart-wrap-lg">
+      <canvas id="chart-assets-trend"></canvas>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <h3>Balance Sheet — Monthly Summary</h3>
+    <p>Key line items · ₹ Lakhs</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Particulars</th>
+          <th>Apr-25</th><th>May-25</th><th>Jun-25</th><th>Jul-25</th>
+          <th>Aug-25</th><th>Sep-25</th><th>Oct-25</th><th>Nov-25</th>
+          <th>Dec-25</th><th>Mar-25</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Cash & Equivalents</td>
+          <td>367.79</td><td>913.94</td><td>722.96</td><td>670.13</td>
+          <td>183.83</td><td>287.34</td><td>320.76</td><td>869.91</td>
+          <td class="bold">1,006.09</td><td>1,408.00</td>
+        </tr>
+        <tr><td>Bank Balances</td>
+          <td>2,525.95</td><td>2,538.34</td><td>2,538.34</td><td>2,538.34</td>
+          <td>2,538.34</td><td>5,548.34</td><td>5,111.23</td><td>4,094.80</td>
+          <td class="bold">10,981.20</td><td>2,325.95</td>
+        </tr>
+        <tr><td>Loans (Net)</td>
+          <td>39,155.29</td><td>37,469.11</td><td>36,909.33</td><td>36,444.33</td>
+          <td>36,758.81</td><td>37,822.93</td><td>38,443.94</td><td>37,824.77</td>
+          <td class="bold">38,363.81</td><td>39,674.77</td>
+        </tr>
+        <tr><td>Investments</td>
+          <td>0</td><td>0</td><td>0</td><td>0</td>
+          <td>0</td><td>0</td><td>908.09</td><td>501.65</td>
+          <td class="bold">2,614.32</td><td>954.15</td>
+        </tr>
+        <tr class="bold"><td>Total Assets</td>
+          <td>45,392.45</td><td>44,338.61</td><td>43,558.10</td><td>42,454.19</td>
+          <td>41,941.94</td><td>47,263.47</td><td>46,909.21</td><td>45,408.84</td>
+          <td>56,123.89</td><td>46,778.76</td>
+        </tr>
+        <tr><td>Borrowings</td>
+          <td>29,960.50</td><td>28,799.28</td><td>28,182.27</td><td>27,247.90</td>
+          <td>26,859.34</td><td>25,444.04</td><td>25,215.60</td><td>23,773.58</td>
+          <td class="bold">23,695.23</td><td>31,138.71</td>
+        </tr>
+        <tr><td>Equity Share Capital</td>
+          <td>15,527.50</td><td>15,527.50</td><td>15,527.50</td><td>15,527.50</td>
+          <td>15,527.50</td><td>19,875.20</td><td>19,875.20</td><td>19,875.20</td>
+          <td class="bold">25,689.15</td><td>15,527.50</td>
+        </tr>
+        <tr><td>Other Equity</td>
+          <td class="neg">-750.70</td><td class="neg">-664.36</td>
+          <td class="neg">-714.66</td><td class="neg">-784.80</td>
+          <td class="neg">-979.20</td><td>1,120.37</td><td>968.01</td>
+          <td>840.05</td><td class="bold">4,795.55</td>
+          <td class="neg">-669.74</td>
+        </tr>
+        <tr class="bold"><td>Total Equity (Net Worth)</td>
+          <td>14,776.80</td><td>14,863.14</td><td>14,812.84</td><td>14,742.70</td>
+          <td>14,548.30</td><td>20,995.57</td><td>20,843.21</td><td>20,715.25</td>
+          <td>30,484.70</td><td>14,857.76</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 4: LOAN BOOK
+═══════════════════════════════════════════ -->
+<div class="section" id="section-loans">
+  <div class="section-title">Loan Book Analysis</div>
+  <div class="section-sub">Home Loans & Home Improvement · ₹ Lakhs</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Gross Loan Book</div>
+      <div class="kpi-value">₹391.88 Cr</div>
+      <div class="kpi-sub">39,187.80 Lakhs — Dec 31, 2025</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">ECL Provision</div>
+      <div class="kpi-value">₹636.50 L</div>
+      <div class="kpi-sub">Provision to loan ratio: 0.16%</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Net Loan Book</div>
+      <div class="kpi-value">₹383.64 Cr</div>
+      <div class="kpi-sub">38,363.81 Lakhs net of ECL</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Stage 3 (NPA)</div>
+      <div class="kpi-value">₹275.00 L</div>
+      <div class="kpi-sub">Gross NPA ratio: 0.70%</div>
+    </div>
+    <div class="kpi-card navy">
+      <div class="kpi-label">Monthly Interest (Dec 25)</div>
+      <div class="kpi-value">₹528.99 L</div>
+      <div class="kpi-sub">Dec incremental interest income</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Processing Fee Income</div>
+      <div class="kpi-value">₹115.67 L</div>
+      <div class="kpi-sub">Dec 25 cumulative</div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>Gross Loan Book Trend</h3>
+      <p>Monthly gross loan book in ₹ Lakhs</p>
+      <div class="chart-wrap">
+        <canvas id="chart-gross-loan"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Monthly Interest Income (GL Data)</h3>
+      <p>Monthly incremental interest income (₹ Lakhs)</p>
+      <div class="chart-wrap">
+        <canvas id="chart-monthly-inc"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-card">
+      <h3>Loan Portfolio Composition</h3>
+      <p>By collateral type as at Dec 2025</p>
+      <div class="chart-wrap">
+        <canvas id="chart-loan-comp"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Provision Coverage</h3>
+      <p>ECL stages movement (₹ Lakhs)</p>
+      <div style="margin-top: 16px;">
+        <div class="stage-grid">
+          <div class="stage-badge s1">
+            <div class="sb-label">Stage 1</div>
+            <div class="sb-val">₹286 L</div>
+            <div class="sb-sub">Performing 12-mo ECL</div>
+          </div>
+          <div class="stage-badge s2">
+            <div class="sb-label">Stage 2</div>
+            <div class="sb-val">₹75 L</div>
+            <div class="sb-sub">Lifetime ECL (Watch)</div>
+          </div>
+          <div class="stage-badge s3">
+            <div class="sb-label">Stage 3</div>
+            <div class="sb-val">₹275 L</div>
+            <div class="sb-sub">Credit impaired NPA</div>
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <div class="progress-item">
+            <div class="progress-label"><span>Stage 1 (₹286 L)</span><span>45.0%</span></div>
+            <div class="progress-bar"><div class="progress-fill green" style="width:45%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Stage 2 (₹75 L)</span><span>11.8%</span></div>
+            <div class="progress-bar"><div class="progress-fill gold" style="width:11.8%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label"><span>Stage 3 (₹275 L)</span><span>43.2%</span></div>
+            <div class="progress-bar"><div class="progress-fill red" style="width:43.2%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <h3>Monthly Loan Book Summary</h3>
+    <p>Gross, Provision, Net — ₹ Lakhs</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Gross Loan Book</th><th>ECL Provision</th><th>Net Loans</th>
+          <th>Unamortised Fee</th><th>Loans (Net)</th>
+          <th>MoM Change</th>
+        </tr>
+      </thead>
+      <tbody id="loan-table-body">
+        <tr><td>Mar-25 (Base)</td><td>40,117.50</td><td>443.00</td><td>39,674.50</td><td>–</td><td class="bold">39,674.77</td><td>–</td></tr>
+        <tr><td>Apr-25</td><td>39,598.50</td><td>443.00</td><td>39,155.50</td><td>0.00</td><td class="bold">39,155.29</td><td class="neg">▼ -519.48</td></tr>
+        <tr><td>May-25</td><td>38,030.31</td><td>562.00</td><td>37,468.31</td><td>0.00</td><td class="bold">37,469.11</td><td class="neg">▼ -1,686.18</td></tr>
+        <tr><td>Jun-25</td><td>37,680.75</td><td>573.50</td><td>37,107.25</td><td>197.92</td><td class="bold">36,909.33</td><td class="neg">▼ -559.78</td></tr>
+        <tr><td>Jul-25</td><td>37,242.38</td><td>603.50</td><td>36,638.88</td><td>194.55</td><td class="bold">36,444.33</td><td class="neg">▼ -464.99</td></tr>
+        <tr><td>Aug-25</td><td>37,562.35</td><td>609.50</td><td>36,952.85</td><td>194.04</td><td class="bold">36,758.81</td><td class="pos">▲ +314.48</td></tr>
+        <tr><td>Sep-25</td><td>38,617.23</td><td>600.00</td><td>38,017.23</td><td>194.30</td><td class="bold">37,822.93</td><td class="pos">▲ +1,064.12</td></tr>
+        <tr><td>Oct-25</td><td>39,245.46</td><td>606.50</td><td>38,638.96</td><td>195.02</td><td class="bold">38,443.94</td><td class="pos">▲ +621.01</td></tr>
+        <tr><td>Nov-25</td><td>38,623.31</td><td>606.50</td><td>38,016.81</td><td>192.04</td><td class="bold">37,824.77</td><td class="neg">▼ -619.17</td></tr>
+        <tr class="bold"><td>Dec-25</td><td>39,187.80</td><td>636.50</td><td>38,551.30</td><td>187.49</td><td>38,363.81</td><td class="pos">▲ +539.04</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 5: RISK & ECL
+═══════════════════════════════════════════ -->
+<div class="section" id="section-risk">
+  <div class="section-title">Risk Management & ECL</div>
+  <div class="section-sub">Credit Risk · ECL Staging · Financial Risk Management</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card green">
+      <div class="kpi-label">Stage 1 — Performing</div>
+      <div class="kpi-value">₹379.19 Cr</div>
+      <div class="kpi-sub">97.0% of loan book</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Stage 2 — Watch List</div>
+      <div class="kpi-value">₹10.38 Cr</div>
+      <div class="kpi-sub">2.6% of loan book · 31-90 DPD</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Stage 3 — NPA</div>
+      <div class="kpi-value">₹2.75 Cr</div>
+      <div class="kpi-sub">0.70% Gross NPA ratio</div>
+    </div>
+    <div class="kpi-card navy">
+      <div class="kpi-label">Total ECL Provision</div>
+      <div class="kpi-value">₹636.50 L</div>
+      <div class="kpi-sub">Provision Coverage: 23.1%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Write-offs (YTD Dec 25)</div>
+      <div class="kpi-value">₹351.07 L</div>
+      <div class="kpi-sub">Net of recovery</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">IGAAP Provision (Std)</div>
+      <div class="kpi-value">₹333.00 L</div>
+      <div class="kpi-sub">Standard + NPA provision</div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>ECL Provision Trend</h3>
+      <p>Total ECL closing provision by month (₹ Lakhs)</p>
+      <div class="chart-wrap">
+        <canvas id="chart-ecl-trend"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Loan Book vs ECL Provision</h3>
+      <p>Provision as % of outstanding book</p>
+      <div class="chart-wrap">
+        <canvas id="chart-ecl-ratio"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <h3>ECL Monthly Movement</h3>
+    <p>Stage-wise ECL provisions · Source: ECL Summary Sheet · ₹</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th>Outstanding Book (₹)</th>
+          <th>Stage 1&2 ECL (₹)</th>
+          <th>Stage 3 ECL (₹)</th>
+          <th>Total ECL (₹)</th>
+          <th>P&L Impact (₹)</th>
+          <th>Closing Prov (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Mar-25</td><td>40,60,25,800</td><td>3,67,00,000</td><td>2,75,00,000</td><td>6,42,00,000</td><td>3,37,00,000</td><td>6,42,00,000</td></tr>
+        <tr><td>Apr-25</td><td>40,07,74,600</td><td>3,67,00,000</td><td>2,75,00,000</td><td>6,42,00,000</td><td>3,37,00,000</td><td>6,42,00,000</td></tr>
+        <tr><td>May-25</td><td>38,42,81,600</td><td>4,07,00,000</td><td>2,75,00,000</td><td>6,82,00,000</td><td>3,77,00,000</td><td>6,82,00,000</td></tr>
+        <tr><td>Jun-25</td><td>37,68,07,500</td><td>2,23,00,000</td><td>2,75,00,000</td><td>4,98,00,000</td><td>1,93,00,000</td><td>4,98,00,000</td></tr>
+        <tr><td>Jul-25</td><td>37,24,23,800</td><td>2,53,00,000</td><td>2,75,00,000</td><td>5,28,00,000</td><td>2,23,00,000</td><td>5,28,00,000</td></tr>
+        <tr><td>Aug-25</td><td>37,56,23,500</td><td>2,59,00,000</td><td>2,75,00,000</td><td>5,34,00,000</td><td>2,29,00,000</td><td>5,34,00,000</td></tr>
+        <tr><td>Sep-25</td><td>38,61,72,300</td><td>2,49,50,000</td><td>2,75,00,000</td><td>5,24,50,000</td><td>2,19,50,000</td><td>5,24,50,000</td></tr>
+        <tr><td>Oct-25</td><td>39,24,54,600</td><td>2,56,00,000</td><td>2,75,00,000</td><td>5,31,00,000</td><td>2,26,00,000</td><td>5,31,00,000</td></tr>
+        <tr><td>Nov-25</td><td>38,62,33,100</td><td>2,56,00,000</td><td>2,75,00,000</td><td>5,31,00,000</td><td>2,26,00,000</td><td>5,31,00,000</td></tr>
+        <tr class="bold"><td>Dec-25</td><td>39,18,78,000</td><td>2,86,00,000</td><td>2,75,00,000</td><td>5,61,00,000</td><td>2,56,00,000</td><td>5,61,00,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RBI Asset Classification -->
+  <div class="table-card">
+    <h3>RBI Asset Classification (Ind AS 109 vs IRACP)</h3>
+    <p>As at March 31, 2025 · ₹ Lakhs</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>RBI Classification</th>
+          <th>Ind AS Stage</th>
+          <th>Gross Carrying Amount</th>
+          <th>Ind AS 109 Provision</th>
+          <th>Net Carrying Amount</th>
+          <th>IRACP Provision</th>
+          <th>Difference</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Standard</td><td>Performing</td><td>Stage 1</td><td>37,914.35</td><td>194.00</td><td>37,720.35</td><td>109.35</td><td class="pos">+84.65</td></tr>
+        <tr><td>Sub-Standard</td><td>NPA</td><td>Stage 3</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+        <tr class="bold"><td>Total</td><td>–</td><td>–</td><td>37,914.35</td><td>194.00</td><td>37,720.35</td><td>109.35</td><td class="pos">+84.65</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 6: REGULATORY
+═══════════════════════════════════════════ -->
+<div class="section" id="section-regulatory">
+  <div class="section-title">Regulatory Compliance</div>
+  <div class="section-sub">RBI / NHB Disclosures · CRAR · Capital Management · ALM</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card green">
+      <div class="kpi-label">CRAR — Overall</div>
+      <div class="kpi-value">54.61%</div>
+      <div class="kpi-sub">Regulatory minimum: 15%</div>
+      <div class="kpi-change up">✓ 3.64x above minimum</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Tier I Capital Ratio</div>
+      <div class="kpi-value">53.79%</div>
+      <div class="kpi-sub">Core equity strong</div>
+      <div class="kpi-change up">✓ Highly adequate</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tier II Capital Ratio</div>
+      <div class="kpi-value">0.82%</div>
+      <div class="kpi-sub">No subordinated debt</div>
+    </div>
+    <div class="kpi-card navy">
+      <div class="kpi-label">Risk-Weighted Assets</div>
+      <div class="kpi-value">₹159.89 Cr</div>
+      <div class="kpi-sub">15,988.99 Lakhs</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Leverage Ratio</div>
+      <div class="kpi-value">0.78x</div>
+      <div class="kpi-sub">Borrowings / Net Worth</div>
+      <div class="kpi-change up">✓ Conservative</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Real Estate Exposure</div>
+      <div class="kpi-value">100%</div>
+      <div class="kpi-sub">Primary business — home loans</div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:20px">
+    <h3>CRAR Trend (Historical)</h3>
+    <p>Capital Adequacy Ratio over the years</p>
+    <div class="chart-wrap-lg">
+      <canvas id="chart-crar"></canvas>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-card">
+      <h3>Capital Adequacy Visual</h3>
+      <p>CRAR vs Regulatory Minimum</p>
+      <div style="margin-top:20px">
+        <div class="progress-item">
+          <div class="progress-label"><span>Overall CRAR</span><span>54.61%</span></div>
+          <div class="progress-bar" style="height:14px"><div class="progress-fill green" style="width:100%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Tier I CRAR</span><span>53.79%</span></div>
+          <div class="progress-bar" style="height:14px"><div class="progress-fill green" style="width:98.5%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Regulatory Minimum</span><span>15%</span></div>
+          <div class="progress-bar" style="height:14px"><div class="progress-fill red" style="width:27.5%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Tier II CRAR</span><span>0.82%</span></div>
+          <div class="progress-bar" style="height:14px"><div class="progress-fill" style="width:1.5%"></div></div>
+        </div>
+      </div>
+      <div style="margin-top:20px; padding:12px; background:#E8F8F2; border-radius:8px; border-left:4px solid var(--green)">
+        <div style="font-size:12px; font-weight:700; color:var(--green); margin-bottom:4px">✓ Well Capitalised</div>
+        <div style="font-size:11px; color:var(--slate)">CRAR of 54.61% is significantly above the 15% RBI minimum. Capital injection (rights issue) in Dec 2025 further strengthened the buffer.</div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>ALM — Maturity Profile (Mar 25)</h3>
+      <p>Assets & liabilities within/beyond 12 months (₹ Lakhs)</p>
+      <div class="chart-wrap">
+        <canvas id="chart-alm"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Liquidity -->
+  <div class="table-card">
+    <h3>Liquidity Position — Top 20 Counterparties</h3>
+    <p>Funding Concentration (Note 44 · Liquidity Coverage Ratio)</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Value</th>
+          <th>% of Total Liabilities</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>No. of Significant Counterparties</td><td>20</td><td>–</td><td>–</td></tr>
+        <tr><td>Total Exposure (Top 20)</td><td>₹31,385.49 L</td><td>98.32%</td><td>⚠️ High Concentration</td></tr>
+        <tr><td>Cash & Bank Balances</td><td>₹11,987.29 L</td><td>–</td><td>✓ Adequate</td></tr>
+        <tr><td>Fixed Deposits (LCR)</td><td>₹8,500.00 L</td><td>–</td><td>✓ Liquid</td></tr>
+        <tr class="bold"><td>LCR Ratio</td><td>&gt;100%</td><td>–</td><td>✓ Compliant</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-card">
+    <h3>Key Regulatory Ratios Summary</h3>
+    <p>As reported to RBI / NHB</p>
+    <table>
+      <thead>
+        <tr><th>Ratio</th><th>Mar-25</th><th>Mar-24</th><th>Mar-22</th><th>Mar-21</th><th>Regulatory Limit</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>CRAR (%)</td><td class="pos bold">54.61%</td><td class="pos">56.25%</td><td class="pos">81.80%</td><td class="pos">108.28%</td><td>≥ 15%</td><td>✅ Compliant</td></tr>
+        <tr><td>Tier I CRAR (%)</td><td class="pos bold">53.79%</td><td class="pos">55.00%</td><td class="pos">80.54%</td><td class="pos">107.03%</td><td>≥ 10%</td><td>✅ Compliant</td></tr>
+        <tr><td>Tier II CRAR (%)</td><td>0.82%</td><td>1.25%</td><td>1.25%</td><td>1.25%</td><td>≤ 4%</td><td>✅ Compliant</td></tr>
+        <tr><td>Gross NPA (%)</td><td>0.70%</td><td>–</td><td>–</td><td>–</td><td>Monitor</td><td>✅ Low</td></tr>
+        <tr><td>Contingent Liabilities</td><td>₹0</td><td>₹0</td><td>–</td><td>–</td><td>Nil</td><td>✅ Clean</td></tr>
+        <tr><td>FLDG Guarantee</td><td>₹0</td><td>₹0</td><td>–</td><td>–</td><td>–</td><td>✅ Nil</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════
+     SECTION 7: CASH FLOW
+═══════════════════════════════════════════ -->
+<div class="section" id="section-cashflow">
+  <div class="section-title">Cash Flow Statement</div>
+  <div class="section-sub">Operating · Investing · Financing · ₹ Lakhs</div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card red">
+      <div class="kpi-label">Operating Cash Flow (FY25)</div>
+      <div class="kpi-value">-₹1,796.44 L</div>
+      <div class="kpi-sub">Primarily due to loan disbursements</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Investing Cash Flow (FY25)</div>
+      <div class="kpi-value">+₹489.31 L</div>
+      <div class="kpi-sub">Return from FD/investments</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">Financing Cash Flow (FY25)</div>
+      <div class="kpi-value">-₹542.42 L</div>
+      <div class="kpi-sub">Net repayments of borrowings</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-label">Net Cash Change (FY25)</div>
+      <div class="kpi-value">-₹1,849.55 L</div>
+      <div class="kpi-sub">Cash reduced from ₹3,257.54 L</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Opening Cash (Apr 25)</div>
+      <div class="kpi-value">₹1,408.00 L</div>
+      <div class="kpi-sub">Closing balance FY25</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-label">Closing Cash (Dec 25)</div>
+      <div class="kpi-value">₹1,006.09 L</div>
+      <div class="kpi-sub">Current accounts with banks</div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:20px">
+    <h3>Cash & Bank Balances — Monthly Movement</h3>
+    <p>Cash + Current Account + FD balances (₹ Lakhs)</p>
+    <div class="chart-wrap-lg">
+      <canvas id="chart-cash-trend"></canvas>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <h3>Cash Flow Summary</h3>
+    <p>FY2024–25 Audited | H1 FY2025–26 Unaudited · ₹ Lakhs</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Particulars</th>
+          <th>H1 FY26 (Sep-25)</th>
+          <th>FY25 (Mar-25)</th>
+          <th>FY24 (Mar-24)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Net Profit before Tax</td><td class="neg">-948.25</td><td>301.46</td><td>150.33</td></tr>
+        <tr><td>Depreciation & Amortisation</td><td>20.70</td><td>67.69</td><td>113.40</td></tr>
+        <tr><td>Rent on Leased Assets</td><td class="neg">-5.91</td><td class="neg">-21.22</td><td class="neg">-18.38</td></tr>
+        <tr><td>Other Adjustments</td><td>–</td><td class="neg">-2,017.15</td><td class="neg">-4,622.63</td></tr>
+        <tr class="bold"><td>A) Net Cash from Operations</td><td>–</td><td class="neg">-1,796.44</td><td class="neg">-4,498.65</td></tr>
+        <tr class="bold"><td>B) Net Cash from Investing</td><td>–</td><td class="pos">+489.31</td><td class="pos">+462.27</td></tr>
+        <tr class="bold"><td>C) Net Cash from Financing</td><td>–</td><td class="neg">-542.42</td><td class="pos">+6,891.63</td></tr>
+        <tr class="bold"><td>Net Change in Cash (A+B+C)</td><td>–</td><td class="neg">-1,849.55</td><td class="pos">+2,855.25</td></tr>
+        <tr><td>Opening Cash Balance</td><td>1,408.00</td><td>3,257.54</td><td>402.29</td></tr>
+        <tr class="bold"><td>Closing Cash Balance</td><td>–</td><td>1,408.00</td><td>3,257.54</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col">
+    <div class="chart-card">
+      <h3>Cash Flow Waterfall (FY25)</h3>
+      <p>Operating, Investing, Financing components</p>
+      <div class="chart-wrap">
+        <canvas id="chart-cashflow-bar"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Borrowings Repayment Trend</h3>
+      <p>Monthly borrowings outstanding (₹ Lakhs)</p>
+      <div class="chart-wrap">
+        <canvas id="chart-borrow-trend"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>Capital India Home Loans Limited</span> · Board Financial Dashboard · 
+  Data as at December 31, 2025 · All figures ₹ Lakhs unless stated · 
+  <span>Confidential — For Internal Board Use Only</span>
+</div>
+
+<script>
+// ── LIVE DATE ──
+document.getElementById('live-date').textContent = new Date().toLocaleDateString('en-IN', {
+  weekday:'short', year:'numeric', month:'short', day:'numeric'
+});
+
+// ── NAV ──
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  event.target.classList.add('active');
+  // lazy init charts
+  setTimeout(() => initChartsForSection(id), 50);
+}
+
+// ── CHART DEFAULTS ──
+Chart.defaults.font.family = "'Aptos', 'Aptos Narrow', Calibri, sans-serif";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#6B7280';
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+
+const NAVY = '#0D1B2A', TEAL = '#0F7B8B', TEAL2 = '#13A3B8';
+const GOLD = '#C9930A', GOLD2 = '#F0B429', RED = '#C0392B';
+const GREEN = '#0A7A5A', GREEN2 = '#12B981', MUTED = '#94A3B8';
+
+const MONTHS_SHORT = ['Apr-25','May-25','Jun-25','Jul-25','Aug-25','Sep-25','Oct-25','Nov-25','Dec-25'];
+const MONTHS_FULL = ['April 2025','May 2025','June 2025','July 2025','August 2025',
+                      'September 2025','October 2025','November 2025','December 2025'];
+
+// ── DATA ──
+const D = {
+  interest: [445.55, 924.48, 1382.98, 1821.57, 2287.90, 2740.70, 3232.14, 3707.88, 4236.88],
+  fees:     [39.90,  64.88,  88.26,  115.91,  144.12,  171.30,  198.86,  222.03,  246.67],
+  totalRev: [491.25,1230.88,1715.66,2186.14, 2683.26, 3173.79, 3699.18, 4205.79, 4778.68],
+  finCost:  [273.77, 550.34, 808.02,1060.37, 1317.11, 1542.50, 1772.08, 1982.51, 2235.79],
+  empCost:  [196.06, 435.81, 566.34, 769.72, 1104.83, 1767.78, 2110.50, 2447.59, 2814.35],
+  totalExp: [534.08,1154.09,1623.13,2181.83, 2887.88, 4122.60, 4827.67, 5484.87, 6314.19],
+  pbt:      [-42.83,  76.79,  92.53,   4.48, -204.45, -948.25,-1127.76,-1278.06,-1535.51],
+  pat:      [-80.96,   5.38,  12.41,  -57.73, -252.13,-1282.91,-1435.27,-1563.23,-1793.78],
+  loans:    [39155.29,37469.11,36909.33,36444.33,36758.81,37822.93,38443.94,37824.77,38363.81],
+  grossLoans:[39598.50,38030.31,37680.75,37242.38,37562.35,38617.23,39245.46,38623.31,39187.80],
+  assets:   [45392.45,44338.61,43558.10,42454.19,41941.94,47263.47,46909.21,45408.84,56123.89],
+  borrows:  [29960.50,28799.28,28182.27,27247.90,26859.34,25444.04,25215.60,23773.58,23695.23],
+  equity:   [14776.80,14863.14,14812.84,14742.70,14548.30,20995.57,20843.21,20715.25,30484.70],
+  eqs:      [15527.50,15527.50,15527.50,15527.50,15527.50,19875.20,19875.20,19875.20,25689.15],
+  eps:[-0.0521,0.0035,0.0080,-0.0372,-0.1623,-0.6455,-0.7221,-0.7865,-0.6983],
+  cashBank: [2893.74,3452.28,3261.30,3208.47,2722.17,5835.68,5432.00,4964.71,11987.29],
+  eclProv:  [642,642,682,498,528,524.5,531,531,561],
+  monthlyInt:[510.07,478.93,458.50,438.59,466.33,452.81,491.44,475.74,528.99],
+};
+
+let charts = {};
+function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+function mkChart(id, config) {
+  destroyChart(id);
+  const el = document.getElementById(id);
+  if (!el) return;
+  charts[id] = new Chart(el.getContext('2d'), config);
+}
+
+function lineOpts(label, data, color, fill=false) {
+  return {
+    label, data,
+    borderColor: color, backgroundColor: fill ? color + '22' : 'transparent',
+    borderWidth: 2.5, pointRadius: 4, pointHoverRadius: 6,
+    tension: 0.4, fill
+  };
+}
+
+function barOpts(label, data, color) {
+  return { label, data, backgroundColor: color + 'CC', borderColor: color, borderWidth: 1.5, borderRadius: 5 };
+}
+
+// ── CHART INIT BY SECTION ──
+function initChartsForSection(sec) {
+  if (sec === 'overview') initOverviewCharts();
+  if (sec === 'pnl') initPnlCharts();
+  if (sec === 'balance') initBalanceCharts();
+  if (sec === 'loans') initLoanCharts();
+  if (sec === 'risk') initRiskCharts();
+  if (sec === 'regulatory') initRegulatoryCharts();
+  if (sec === 'cashflow') initCashflowCharts();
+}
+
+function initOverviewCharts() {
+  mkChart('chart-monthly-interest', {
+    type:'line', data:{
+      labels: MONTHS_SHORT,
+      datasets:[lineOpts('Interest Income (Cumul.)',D.interest,TEAL,true),
+                lineOpts('Finance Costs (Cumul.)',D.finCost,RED,false)]
+    },
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:true}},
+      scales:{ y:{grid:{color:'#E2E8F0'}, ticks:{callback:v=>'₹'+v.toLocaleString('en-IN')}} } }
+  });
+  mkChart('chart-monthly-pat', {
+    type:'bar', data:{
+      labels: MONTHS_SHORT,
+      datasets:[{ label:'PAT (₹ L)',data:D.pat,
+        backgroundColor:D.pat.map(v=>v>=0?GREEN2+'BB':RED+'BB'),
+        borderColor:D.pat.map(v=>v>=0?GREEN2:RED),
+        borderWidth:1.5, borderRadius:5 }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'#E2E8F0'}}}}
+  });
+  mkChart('chart-rev-exp', {
+    type:'line', data:{
+      labels: MONTHS_SHORT,
+      datasets:[lineOpts('Total Revenue',D.totalRev,GREEN2,false),
+                lineOpts('Total Expenses',D.totalExp,RED,false)]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true}},
+      scales:{y:{grid:{color:'#E2E8F0'}}}}
+  });
+  mkChart('chart-loan-trend', {
+    type:'line', data:{
+      labels:MONTHS_SHORT,
+      datasets:[lineOpts('Gross Loan Book',D.grossLoans,NAVY,true)]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'#E2E8F0'},ticks:{callback:v=>'₹'+Math.round(v/100)/10+'Cr'}}}}
+  });
+}
+
+function initPnlCharts() {
+  mkChart('chart-rev-donut',{
+    type:'doughnut',
+    data:{labels:['Interest Income','Fees & Comm','Net Gain on Derecog','Fair Value Gains','Other'],
+      datasets:[{data:[4236.88,246.67,235.72,58.38,1.03],
+        backgroundColor:[NAVY,TEAL,GOLD,GREEN2,MUTED],
+        borderWidth:2, borderColor:'#fff', hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+      plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}}
+  });
+  mkChart('chart-exp-donut',{
+    type:'doughnut',
+    data:{labels:['Finance Costs','Employee Costs','ECL/Impairment','Other Expenses','Depreciation'],
+      datasets:[{data:[2235.79,2814.35,277.15,918.50,68.39],
+        backgroundColor:[RED,NAVY,GOLD,TEAL,MUTED],
+        borderWidth:2, borderColor:'#fff', hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+      plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}}
+  });
+  mkChart('chart-pbt-bar',{
+    type:'bar',
+    data:{labels:MONTHS_SHORT,
+      datasets:[{label:'PBT (₹ Lakhs)',data:D.pbt,
+        backgroundColor:D.pbt.map(v=>v>=0?GREEN2+'BB':RED+'BB'),
+        borderColor:D.pbt.map(v=>v>=0?GREEN2:RED),
+        borderWidth:1.5,borderRadius:5}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        annotation:{annotations:{zero:{type:'line',yMin:0,yMax:0,borderColor:MUTED,borderWidth:1,borderDash:[4,4]}}}},
+      scales:{y:{grid:{color:'#E2E8F0'}}}}
+  });
+  mkChart('chart-eps',{
+    type:'bar',
+    data:{labels:MONTHS_SHORT,
+      datasets:[{label:'Basic EPS (₹)',data:D.eps,
+        backgroundColor:D.eps.map(v=>v>=0?GREEN2+'BB':RED+'BB'),
+        borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'#E2E8F0'}}}}
+  });
+}
+
+function initBalanceCharts() {
+  mkChart('chart-asset-donut',{
+    type:'doughnut',
+    data:{labels:['Loans (Net)','Bank Balances','Cash','Investments','Other Financial','Non-Financial'],
+      datasets:[{data:[38363.81,10981.20,1006.09,2614.32,1664.97,1493.50],
+        backgroundColor:[NAVY,TEAL,TEAL2,GOLD,GREEN2,MUTED],
+        borderWidth:2,borderColor:'#fff',hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+      plugins:{legend:{position:'bottom',labels:{font:{size:10}}}}}
+  });
+  mkChart('chart-liab-donut',{
+    type:'doughnut',
+    data:{labels:['Equity Capital','Other Equity','Borrowings','Other Liabilities','Provisions'],
+      datasets:[{data:[25689.15,4795.55,23695.23,1044.91,694.65],
+        backgroundColor:[NAVY,TEAL,RED,GOLD,MUTED],
+        borderWidth:2,borderColor:'#fff',hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',
+      plugins:{legend:{position:'bottom',labels:{font:{size:10}}}}}
+  });
+  mkChart('chart-assets-trend',{
+    type:'line',
+    data:{labels:MONTHS_SHORT,
+      datasets:[lineOpts('Total Assets',D.assets,NAVY,false),
+                lineOpts('Net Worth',D.equity,GREEN2,false),
+                lineOpts('Borrowings',D.borrows,RED,false)]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true}},
+      scales:{y:{grid:{color:'#E2E8F0'},ticks:{callback:v=>'₹'+Math.round(v/100)/10+'Cr'}}}}
+  });
+}
+
+function initLoanCharts() {
+  mkChart('chart-gross-loan',{
+    type:'bar',
+    data:{labels:MONTHS_SHORT,
+      datasets:[barOpts('Gross Loan Book',D.grossLoans,NAVY),
+                {type:'line',...lineOpts('Net Loan Book',D.loans,TEAL2,false)}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true}},
+      scales:{y:{grid:{color:'#E2E8F0'},ticks:{callback:v=>'₹'+Math.round(v/100)/10+'Cr'}}}}
+  });
+  mkChart('chart-monthly-inc',{
+    type:'bar',
+    data:{labels:MONTHS_SHORT,
+      datasets:[barOpts('Monthly Interest Income',D.monthlyInt,TEAL)]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'#E2E8F0'},ticks:{callback:v=>'₹'+v+'L'}}}}
+  });
+  mkChart('chart-loan-comp',{
+    type:'pie',
+    data:{labels:['Secured (Home Loan)','Unsecured'],
+      datasets:[{data:[39187.80,0],backgroundColor:[NAVY,TEAL],borderWidth:2,borderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom'}}}
+  });
+}
+
+function initRiskCharts() {
+  mkChart('chart-ecl-trend',{
+    type:'line',
+    data:{labels:MONTHS_SHORT,
+      datasets:[lineOpts('Total ECL Provision (₹ L)',D.eclProv,RED,true)]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'#E2E8F0'},min:400,ticks:{callback:v=>'₹'+v+'L'}}}}
+  });
+  const eclRatio = D.eclProv.map((e,i)=>((e/D.grossLoans[i])*100).toFixed(3));
+  mkChart('chart-ecl-ratio',{
+    type:'line',
+    data:{labels:MONTHS_SHORT,
+      datasets:[lineOpts('ECL / Gross Book (%)',eclRatio,GOLD,true)]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'#E2E8F0'},ticks:{callback:v=>v+'%'}}}}
+  });
+}
+
+function initRegulatoryCharts() {
+  mkChart('chart-crar',{
+    type:'line',
+    data:{
+      labels:['Apr 18','Mar 19','Mar 20','Mar 21','Mar 22','Mar 23','Mar 24','Mar 25'],
+      datasets:[
+        lineOpts('CRAR %',[0,0,0,108.28,81.80,0,56.25,54.61],TEAL,false),
+        lineOpts('Tier I %',[0,0,0,107.03,80.54,0,55.00,53.79],GREEN2,false),
+        {label:'Min Required',data:[15,15,15,15,15,15,15,15],
+         borderColor:RED,borderDash:[5,5],borderWidth:1.5,pointRadius:0,fill:false,tension:0}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:true}},
+      scales:{y:{min:0,max:120,grid:{color:'#E2E8F0'},ticks:{callback:v=>v+'%'}}}}
+  });
+  mkChart('chart-alm',{
+    type:'bar',
+    data:{
+      labels:['Assets <12M','Assets >12M','Liabilities <12M','Liabilities >12M'],
+      datasets:[{
+        label:'Mar-25 (₹ L)',
+        data:[1480.46+1407.99+39674.77,845.49,2325.95+31138.71,0],
+        backgroundColor:[TEAL+'BB',TEAL+'55',RED+'BB',RED+'55'],
+        borderRadius:5
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'#E2E8F0'}}}}
+  });
+}
+
+function initCashflowCharts() {
+  mkChart('chart-cash-trend',{
+    type:'line',
+    data:{labels:MONTHS_SHORT,
+      datasets:[lineOpts('Cash + Bank Balances',D.cashBank,TEAL,true)]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'#E2E8F0'},ticks:{callback:v=>'₹'+v.toLocaleString('en-IN')+'L'}}}}
+  });
+  mkChart('chart-cashflow-bar',{
+    type:'bar',
+    data:{
+      labels:['Operating (FY25)','Investing (FY25)','Financing (FY25)','Net Change'],
+      datasets:[{
+        label:'₹ Lakhs',
+        data:[-1796.44,489.31,-542.42,-1849.55],
+        backgroundColor:[-1796.44,489.31,-542.42,-1849.55].map(v=>v>=0?GREEN2+'BB':RED+'BB'),
+        borderRadius:5
+      }]
+    },
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'#E2E8F0'}}}}
+  });
+  mkChart('chart-borrow-trend',{
+    type:'line',
+    data:{labels:MONTHS_SHORT,
+      datasets:[lineOpts('Borrowings Outstanding',D.borrows,RED,true)]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{grid:{color:'#E2E8F0'},ticks:{callback:v=>'₹'+Math.round(v/100)/10+'Cr'}}}}
+  });
+}
+
+// ── INIT OVERVIEW ON LOAD ──
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => initOverviewCharts(), 200);
+});
+</script>
+
+</div><!-- end dash-pane -->
+
+<!-- RIGHT — CHAT PANE (always visible) -->
+<div class="chat-pane" id="chatPane">
+
+  <div class="chat-pane-head">
+    <div class="chat-pane-head-l">
+      <div class="chat-pane-av">🏦</div>
+      <div>
+        <div class="chat-pane-title">CIHL Finance Assistant</div>
+        <div class="chat-pane-sub"><span class="cpd-live"></span>Ask a question — dashboard updates live</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context indicator -->
+  <div class="context-bar" id="ctxBar">
+    <span class="ctx-icon">💡</span>
+    <span id="ctxText">Ask a question to highlight relevant data on the dashboard</span>
+  </div>
+
+  <!-- Quick chips -->
+  <div class="chat-pane-chips">
+    <div class="cpc-lbl">Quick Questions</div>
+    <div class="cpc-chips">
+      <span class="cpc-chip" onclick="spAsk('Analyse employee costs and expenses')">👥 Employee & Expense</span>
+      <span class="cpc-chip" onclick="spAsk('Show loan book and NPA details')">📋 Loan Book</span>
+      <span class="cpc-chip" onclick="spAsk('What is the CRAR and capital adequacy?')">🛡️ CRAR</span>
+      <span class="cpc-chip" onclick="spAsk('Explain the profit and loss position')">📈 P&L</span>
+      <span class="cpc-chip" onclick="spAsk('Show borrowings trend and analysis')">🏛️ Borrowings</span>
+      <span class="cpc-chip" onclick="spAsk('Give a complete board summary')">📊 Board Summary</span>
+      <span class="cpc-chip" onclick="spAsk('Analyse the balance sheet')">🏦 Balance Sheet</span>
+      <span class="cpc-chip" onclick="spAsk('Cash flow and liquidity position')">💧 Cash Flow</span>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-pane-msgs" id="spMsgs">
+    <div class="pmrow bot">
+      <div class="pmav">🏦</div>
+      <div>
+        <div class="pmbub">Hello! I'm your <strong>CIHL Finance Assistant</strong>.<br><br>Ask me any question — I'll answer here <strong>and simultaneously update the dashboard</strong> on the left with the relevant numbers and charts highlighted. 👈</div>
+        <div class="pmtime">Ready</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-pane-inp">
+    <textarea class="cpinp" id="spInp" rows="1"
+      placeholder="Ask about any financial metric…"
+      onkeydown="spKey(event)" oninput="spResize(this)"></textarea>
+    <button class="cpsend" id="spSend" onclick="spSend()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+  <div class="chat-pane-disc">Connected to dashboard · Data as at Dec 2025 · No internet required</div>
+
+</div><!-- end chat-pane -->
+</div><!-- end split-body -->
+
+<script>
+(function(){
+'use strict';
+
+// ══════════════════════════════════════════
+// KNOWLEDGE BASE
+// ══════════════════════════════════════════
+const KB = {
+  fy25_pl:{ interest_income:5968.52, fees_commission:508.01, net_gain_derecog:816.85, fair_value_gains:155.60, other_income:5.85, total_revenue:7454.83, finance_costs:3491.08, employee_costs:2335.78, ecl_charge:110.37, other_expenses:1033.05, depreciation:67.69, total_expenses:7153.37, pbt:301.46, pat:278.26, basic_eps:0.179 },
+  ytd_fy26:{ interest_income:4236.88, fees_commission:246.67, net_gain_derecog:235.72, fair_value_gains:58.38, total_revenue:4778.68, finance_costs:2235.79, finance_costs_pct:46.8, employee_costs:2814.35, employee_costs_pct:58.9, ecl_charge:277.15, depreciation:68.39, other_expenses:918.50, total_expenses:6314.19, pbt:-1535.51, pat:-1793.78, basic_eps:-0.698 },
+  bs:{ cash:1006.09, bank:10981.20, net_loans:38363.81, investments:2614.32, other_fin_assets:1664.98, dta:82.15, ppe:72.57, rou:919.22, other_nfa:303.08, total_assets:56123.89, borrowings:23695.23, trade_pay:204.39, other_fin_liab:1044.91, provisions:537.35, other_nfl:157.30, total_liab:25639.18, share_cap:25689.15, other_eq:4795.55, total_equity:30484.70 },
+  loans:{ gross:39187.80, ecl:636.50, net:38363.81, npa_pct:0.70 },
+  reg:{ crar:54.61, tier1:53.79, tier2:0.82, rwa:15988.99, min:15 },
+  cf:{ operating:-1796.44, investing:489.31, financing:-542.42, net:-1849.55, liquid:11987.29 },
+  emp_monthly:[196.06,239.75,130.53,203.38,335.11,662.95,342.72,337.09,366.76]
+};
+
+// ══════════════════════════════════════════
+// ANSWER + DASHBOARD UPDATE MAPPING
+// ══════════════════════════════════════════
+function getResponse(q) {
+  const lq = q.toLowerCase();
+  const M = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  // ── EMPLOYEE / EXPENSE ──
+  if (lq.match(/employ|expense|cost|opex|salary|staff|overhead|remunerat/)) {
+    return {
+      section:'pnl', ctxText:'📈 P&L — Employee & Expense analysis', ctxActive:true,
+      visual:{
+        title:'👥 Employee Costs & Expense Analysis — YTD Dec 2025',
+        kpis:[
+          {label:'Employee Costs YTD',value:'₹2,814 L',sub:'58.9% of revenue',cls:'red'},
+          {label:'vs FY25 Full Year',value:'₹2,336 L',sub:'Already exceeded in 9M',cls:'red'},
+          {label:'Sep-25 Spike',value:'₹663 L',sub:'1 month — bonus hit',cls:'red'},
+          {label:'Finance Costs',value:'₹2,236 L',sub:'46.8% of revenue',cls:'gold'},
+          {label:'Total Expenses',value:'₹6,314 L',sub:'132% of revenue',cls:'red'},
+          {label:'Cost-to-Income',value:'132%',sub:'₹1.32 spent per ₹1 earned',cls:'red'}
+        ],
+        charts:[
+          {type:'bar',title:'Monthly Incremental Employee Cost (₹ L)',sub:'How much was added each month',tall:false,rupee:true,
+           labels:M,
+           datasets:[{label:'Employee Cost (₹ L)',data:[196.06,239.75,130.53,203.38,335.11,662.95,342.72,337.09,366.76],
+             colors:['#12B981CC','#12B981CC','#12B981CC','#12B981CC','#F0B429CC','#C0392BCC','#F0B429CC','#F0B429CC','#F0B429CC']}]},
+          {type:'doughnut',title:'Expense Breakdown YTD (₹ L)',sub:'Composition of ₹6,314 L total expenses',
+           labels:['Employee','Finance Costs','Other Expenses','ECL/Impairment','Depreciation'],
+           data:[2814.35,2235.79,918.50,277.15,68.39],
+           colors:['#C0392B','#0D1B2A','#0F7B8B','#C9930A','#94A3B8']},
+          {type:'bar',title:'Revenue vs Total Expenses — Cumulative (₹ L)',sub:'Expense breach visible from Aug-25',tall:false,rupee:true,
+           labels:M,
+           datasets:[
+             {label:'Revenue',data:[491,1231,1716,2186,2683,3174,3699,4206,4779],color:'#12B981',fill:false},
+             {label:'Expenses',data:[534,1154,1623,2182,2888,4123,4828,5485,6314],color:'#C0392B',fill:false}
+           ]}
+        ]
+      },
+      answer:`<strong>📊 Employee Costs & Expense Analysis</strong><br><br>
+<strong>Employee Costs — YTD FY26 (Apr–Dec 2025):</strong><br>
+• Total: <strong>₹2,814.35 Lakhs</strong> — <strong>58.9% of revenue</strong><br>
+• Already exceeded FY25 full-year figure of ₹2,335.78 L — in just 9 months<br>
+• <strong>Sep-25 was the critical month:</strong> ₹662.95 L in one month alone (annual bonus + increments)<br><br>
+<strong>Monthly Incremental Employee Cost (₹ L):</strong><br>
+Apr:196 → May:240 → Jun:131 → Jul:203 → Aug:335 → <strong>Sep:663 🔴</strong> → Oct:343 → Nov:337 → Dec:367<br><br>
+<strong>Full Expense Mix (YTD ₹ L):</strong><br>
+• Employee: <strong>₹2,814 L (44.6%)</strong> ← largest single item<br>
+• Finance Costs: <strong>₹2,236 L (35.4%)</strong><br>
+• Other Expenses: <strong>₹919 L (14.5%)</strong><br>
+• ECL/Impairment: <strong>₹277 L (4.4%)</strong><br>
+• Depreciation: ₹68 L<br>
+• <strong>Total: ₹6,314 L vs Revenue ₹4,779 L → Loss ₹1,535 L</strong><br><br>
+🎯 <strong>Board Action:</strong> Normalising Sep-25 bonus is the #1 lever to restore profitability.`
+    };
+  }
+
+  // ── LOAN BOOK / NPA / ECL ──
+  if (lq.match(/loan|npa|book|portfolio|asset.qualit|stage|ecl|provision|impair|credit/)) {
+    return {
+      section:'loans', ctxText:'📋 Loan Book — NPA & ECL analysis', ctxActive:true,
+      visual:{
+        title:'📋 Loan Book & Asset Quality — December 2025',
+        kpis:[
+          {label:'Gross Loan Book',value:'₹391.88 Cr',sub:'₹39,187.80 Lakhs',cls:''},
+          {label:'Net Loan Book',value:'₹383.64 Cr',sub:'After ₹636.5 L ECL',cls:'green'},
+          {label:'Stage 3 / NPA',value:'0.70%',sub:'₹2.75 Cr gross NPA',cls:'green'},
+          {label:'ECL Provision',value:'₹636.50 L',sub:'All stages combined',cls:'gold'},
+          {label:'Net NPA',value:'~0.09%',sub:'After provision cover',cls:'green'},
+          {label:'Provision Cover',value:'23.1%',sub:'ECL / Stage 3 gross',cls:''}
+        ],
+        charts:[
+          {type:'line',title:'Gross Loan Book Trend (₹ L)',sub:'Monthly movement Apr–Dec 2025',tall:false,rupee:true,
+           labels:M,
+           datasets:[{label:'Gross Loans',data:[39598,38030,37681,37242,37562,38617,39245,38623,39188],color:'#0D1B2A',fill:true}]},
+          {type:'doughnut',title:'Loan Portfolio Staging',sub:'By ECL stage — Dec 2025',
+           labels:['Stage 1 — Performing (97%)','Stage 2 — Watch (2.6%)','Stage 3 — NPA (0.7%)'],
+           data:[97.0,2.6,0.7],
+           colors:['#12B981','#C9930A','#C0392B']},
+          {type:'bar',title:'Monthly ECL Provision (₹ L)',sub:'Total closing provision each month',tall:false,rupee:true,
+           labels:M,
+           datasets:[{label:'ECL Provision',data:[443,562,498,528,534,524,531,531,636],
+             colors:M.map((_,i)=>i===8?'#C0392BCC':'#0F7B8BCC')}]}
+        ]
+      },
+      answer:`<strong>📋 Loan Book & Asset Quality</strong><br><br>
+<strong>Loan Book — December 31, 2025:</strong><br>
+• Gross: <strong>₹39,187.80 L (₹391.88 Cr)</strong><br>
+• ECL Provision: <strong>₹636.50 L</strong> | Net: <strong>₹38,363.81 L (₹383.64 Cr)</strong><br>
+• 100% secured by tangible assets ✅<br><br>
+<strong>ECL Staging:</strong><br>
+• Stage 1 (Performing, DPD&lt;30): <strong>97%</strong> of book, ECL ₹286 L ✅<br>
+• Stage 2 (Watch, DPD 30–90): <strong>2.6%</strong>, ECL ₹75 L<br>
+• Stage 3 (NPA, DPD&gt;90): <strong>₹2.75 Cr — Gross NPA 0.70%</strong>, ECL ₹275 L<br>
+• Net NPA: ~<strong>0.09%</strong> | Provision Coverage: 23.1%<br><br>
+<strong>Trend:</strong> Book dipped Aug-25 (₹372 Cr) → recovering to ₹392 Cr Dec-25 ✅<br>
+Write-offs YTD: ₹351.07 L (net of recovery)<br>
+Ind AS provision (₹194 L) &gt; IRACP norms (₹109.35 L) — <strong>conservative provisioning ✅</strong>`
+    };
+  }
+
+  // ── CRAR / REGULATORY ──
+  if (lq.match(/crar|capital.adequ|tier|rbi|nhb|regulat|complian/)) {
+    return {
+      section:'regulatory', ctxText:'⚖️ Regulatory — CRAR & capital ratios', ctxActive:true,
+      visual:{
+        title:'🛡️ Capital Adequacy & Regulatory Compliance',
+        kpis:[
+          {label:'Overall CRAR',value:'54.61%',sub:'Min: 15% | 3.64× above ✅',cls:'green'},
+          {label:'Tier I CRAR',value:'53.79%',sub:'Core equity',cls:'green'},
+          {label:'Tier II CRAR',value:'0.82%',sub:'No sub-debt',cls:''},
+          {label:'Risk Wtd Assets',value:'₹159.89 Cr',sub:'₹15,989 Lakhs',cls:''},
+          {label:'Contingent Liab',value:'₹0',sub:'Clean ✅',cls:'green'},
+          {label:'LCR Status',value:'>100%',sub:'Compliant ✅',cls:'green'}
+        ],
+        charts:[
+          {type:'bar',title:'CRAR Historical Trend (%)',sub:'Overall CRAR vs Tier I — declining as book grows',tall:false,rupee:false,
+           labels:['Apr-18','Mar-19','Mar-21','Mar-22','Mar-24','Mar-25'],
+           datasets:[
+             {label:'Overall CRAR',data:[0,0,108.28,81.80,56.25,54.61],color:'#0F7B8B',fill:false},
+             {label:'Tier I',data:[0,0,107.03,80.54,55.00,53.79],color:'#12B981',fill:false},
+             {label:'Min Required',data:[15,15,15,15,15,15],color:'#C0392B',fill:false}
+           ]},
+          {type:'doughnut',title:'Capital Structure — Dec 2025',sub:'Equity vs Borrowings vs Other Liabilities',
+           labels:['Share Capital','Other Equity','Borrowings','Other Liabilities'],
+           data:[25689,4796,23695,1944],
+           colors:['#0D1B2A','#0F7B8B','#C0392B','#94A3B8']}
+        ]
+      },
+      answer:`<strong>🛡️ Capital Adequacy & Regulatory Compliance</strong><br><br>
+<strong>CRAR — March 31, 2025:</strong><br>
+• Overall: <strong>54.61%</strong> vs RBI minimum 15% ✅ | <strong>3.64× above floor</strong><br>
+• Tier I: <strong>53.79%</strong> (core equity strong)<br>
+• Tier II: <strong>0.82%</strong> (no subordinated debt)<br>
+• Risk Weighted Assets: ₹15,988.99 L<br><br>
+<strong>Historical Trend:</strong><br>
+Mar-21: 108.28% → Mar-22: 81.80% → Mar-24: 56.25% → <strong>Mar-25: 54.61%</strong><br>
+📌 Declining as loan book grows — still very healthy. Rights issue Dec-25 strengthens future CRAR.<br><br>
+<strong>All Regulatory Requirements: ✅ Fully Compliant</strong><br>
+Zero contingent liabilities | Zero FLDG | LCR &gt;100% | No public deposits`
+    };
+  }
+
+  // ── P&L / PROFIT / PAT / LOSS ──
+  if (lq.match(/p&l|profit|loss|pat|pbt|earn|margin|eps|income|revenue/)) {
+    return {
+      section:'pnl', ctxText:'📈 P&L — profitability & income analysis', ctxActive:true,
+      visual:{
+        title:'📈 Profit & Loss Analysis',
+        kpis:[
+          {label:'FY25 PAT (Audited)',value:'₹278.26 L',sub:'Full year — Profit ✅',cls:'green'},
+          {label:'YTD FY26 PAT',value:'-₹1,794 L',sub:'Apr–Dec 2025 — Loss',cls:'red'},
+          {label:'YTD Revenue',value:'₹4,779 L',sub:'Apr–Dec 2025',cls:''},
+          {label:'YTD Expenses',value:'₹6,314 L',sub:'132% of revenue 🔴',cls:'red'},
+          {label:'Dec Monthly Int.',value:'₹529 L',sub:'Highest run-rate in FY26',cls:'green'},
+          {label:'Basic EPS (YTD)',value:'-₹0.698',sub:'Per share FY26 YTD',cls:'red'}
+        ],
+        charts:[
+          {type:'bar',title:'Cumulative PAT Trend (₹ L)',sub:'Profit/Loss by month — Apr to Dec 2025',tall:false,rupee:true,
+           labels:M,
+           datasets:[{label:'PAT',data:[-81,5,12,-58,-252,-1283,-1435,-1563,-1794]}]},
+          {type:'line',title:'Monthly Interest Income Run-rate (₹ L)',sub:'Incremental interest income each month',tall:false,rupee:true,
+           labels:M,
+           datasets:[{label:'Interest Income',data:[510,479,459,439,466,453,491,476,529],color:'#0F7B8B',fill:true}]},
+          {type:'doughnut',title:'Revenue Composition — YTD',sub:'Total ₹4,779 L',
+           labels:['Interest Income','Fees & Commission','Net Gain Derecog','Fair Value Gains'],
+           data:[4237,247,236,58],
+           colors:['#0D1B2A','#0F7B8B','#C9930A','#12B981']}
+        ]
+      },
+      answer:`<strong>📈 Profit & Loss Analysis</strong><br><br>
+<strong>FY2024-25 (Full Year Audited):</strong><br>
+• Revenue: ₹7,454.83 L | Expenses: ₹7,153.37 L<br>
+• PBT: <strong>₹301.46 L</strong> ✅ | PAT: <strong>₹278.26 L</strong> ✅ | EPS: ₹0.179<br><br>
+<strong>YTD FY2025-26 (Apr–Dec 2025):</strong><br>
+• Revenue: <strong>₹4,778.68 L</strong> | Expenses: <strong>₹6,314.19 L</strong><br>
+• PBT: <strong>₹(1,535.51) L</strong> 🔴 | PAT: <strong>₹(1,793.78) L</strong> 🔴<br>
+• EPS: <strong>₹(0.698)</strong><br><br>
+<strong>Why the loss?</strong> Employee costs (₹2,814 L) + Finance costs (₹2,235 L) = ₹5,049 L — exceeds total revenue ₹4,779 L<br><br>
+<strong>Positive sign:</strong> Dec-25 monthly interest income ₹529 L — highest in FY26, showing revenue growth`
+    };
+  }
+
+  // ── BORROWINGS ──
+  if (lq.match(/borrow|debt|term.loan|fund|financ.*struct|liabilit/)) {
+    return {
+      section:'cashflow', ctxText:'💳 Borrowings — de-leveraging trend', ctxActive:true,
+      visual:{
+        title:'🏛️ Borrowings Analysis — December 2025',
+        kpis:[
+          {label:'Total Borrowings',value:'₹236.95 Cr',sub:'₹23,695 Lakhs',cls:''},
+          {label:'Bank Term Loans',value:'₹10,629 L',sub:'From banks',cls:''},
+          {label:'Other Loans',value:'₹7,857 L',sub:'NBFCs & others',cls:''},
+          {label:'Reduction (9M)',value:'-₹74.44 Cr',sub:'vs Mar-25 ✅',cls:'green'},
+          {label:'Leverage Ratio',value:'0.78×',sub:'Borrowings/Net Worth',cls:'green'},
+          {label:'Finance Costs',value:'₹2,236 L',sub:'46.8% of YTD revenue',cls:'gold'}
+        ],
+        charts:[
+          {type:'line',title:'Borrowings Outstanding — Monthly (₹ L)',sub:'Steady de-leveraging trend',tall:false,rupee:true,
+           labels:M,
+           datasets:[{label:'Borrowings',data:[29961,28799,28182,27248,26859,25444,25216,23774,23695],color:'#C0392B',fill:true}]},
+          {type:'doughnut',title:'Borrowing Mix — Dec 2025',sub:'By lender type',
+           labels:['Bank Term Loans','Other Party Loans'],
+           data:[10629,7857],
+           colors:['#0D1B2A','#0F7B8B']}
+        ]
+      },
+      answer:`<strong>🏛️ Borrowings & De-leveraging</strong><br><br>
+<strong>December 31, 2025:</strong><br>
+• Bank Term Loans: <strong>₹10,628.98 L</strong> | Other: <strong>₹7,856.52 L</strong><br>
+• <strong>Total: ₹23,695.23 L (₹236.95 Cr)</strong><br><br>
+<strong>De-leveraging Trend (₹ L):</strong><br>
+Apr:29,961 → Jun:28,182 → Aug:26,859 → Oct:25,216 → <strong>Dec:23,695</strong><br>
+✅ <strong>₹74.44 Crores repaid in 9 months</strong><br>
+• Leverage ratio: <strong>0.78×</strong> — very conservative<br>
+• All at amortised cost, no fair value borrowings<br>
+• Finance costs trend improving: ₹274 L/month (Apr) → ₹253 L/month (Dec)`
+    };
+  }
+
+  // ── BALANCE SHEET ──
+  if (lq.match(/balance.sheet|total.asset|liabilit|equity|net.worth|capital.struct/)) {
+    return {
+      section:'balance', ctxText:'🏦 Balance Sheet — assets & equity', ctxActive:true,
+      visual:{
+        title:'🏦 Balance Sheet — December 31, 2025',
+        kpis:[
+          {label:'Total Assets',value:'₹561.24 Cr',sub:'₹56,123.89 L',cls:''},
+          {label:'Net Loans (68.4%)',value:'₹383.64 Cr',sub:'Core asset base',cls:''},
+          {label:'Total Equity',value:'₹304.85 Cr',sub:'Post rights issue ✅',cls:'green'},
+          {label:'Borrowings',value:'₹236.95 Cr',sub:'Down ₹74 Cr from Mar-25',cls:'green'},
+          {label:'Share Capital',value:'₹256.89 Cr',sub:'Rights issue Dec-25',cls:'green'},
+          {label:'Liquid Assets',value:'₹119.87 Cr',sub:'Cash + bank balances',cls:'green'}
+        ],
+        charts:[
+          {type:'doughnut',title:'Asset Composition — Dec 2025',sub:'Total assets ₹561.24 Cr',
+           labels:['Net Loans (68.4%)','Bank Balances (19.6%)','Cash (1.8%)','Investments (4.7%)','Other (5.5%)'],
+           data:[38364,10981,1006,2614,3159],
+           colors:['#0D1B2A','#0F7B8B','#13A3B8','#C9930A','#94A3B8']},
+          {type:'bar',title:'Total Assets vs Net Worth Trend (₹ L)',sub:'Monthly — shows rights issue impact in Dec-25',tall:false,rupee:true,
+           labels:M,
+           datasets:[
+             {label:'Total Assets',data:[45392,44339,43558,42454,41942,47263,46909,45409,56124],color:'#0D1B2A',fill:false},
+             {label:'Net Worth',data:[14777,14863,14813,14743,14548,20996,20843,20715,30485],color:'#12B981',fill:false}
+           ]}
+        ]
+      },
+      answer:`<strong>🏦 Balance Sheet — December 31, 2025</strong><br><br>
+<strong>ASSETS (₹ L):</strong><br>
+• Cash: ₹1,006 L | Bank: ₹10,981 L | Net Loans: <strong>₹38,364 L (68.4%)</strong><br>
+• Investments: ₹2,614 L | ROU Assets: ₹919 L | Other: ₹2,240 L<br>
+• <strong>Total Assets: ₹56,123.89 L (₹561.24 Cr)</strong><br><br>
+<strong>LIABILITIES (₹ L):</strong><br>
+• Borrowings: <strong>₹23,695 L</strong> ↓ | Other: ₹1,944 L<br>
+• <strong>Total Liabilities: ₹25,639 L</strong><br><br>
+<strong>EQUITY (₹ L):</strong><br>
+• Share Capital: <strong>₹25,689 L</strong> (+₹101 Cr rights issue Dec-25)<br>
+• Other Equity: ₹4,796 L<br>
+• <strong>Net Worth: ₹30,485 L (₹304.85 Cr)</strong> — doubled from Mar-25 (₹148.58 Cr) ✅`
+    };
+  }
+
+  // ── CASH FLOW / LIQUIDITY ──
+  if (lq.match(/cash|liquid|flow/)) {
+    return {
+      section:'cashflow', ctxText:'💧 Cash Flow — liquidity & working capital', ctxActive:true,
+      visual:{
+        title:'💧 Cash Flow & Liquidity Position',
+        kpis:[
+          {label:'Total Liquid (Dec-25)',value:'₹119.87 Cr',sub:'Cash + bank ✅',cls:'green'},
+          {label:'Operating CF (FY25)',value:'-₹1,796 L',sub:'Normal for HFC',cls:'gold'},
+          {label:'Investing CF (FY25)',value:'+₹489 L',sub:'FD returns',cls:'green'},
+          {label:'Financing CF (FY25)',value:'-₹542 L',sub:'Loan repayments',cls:'red'},
+          {label:'Net Change (FY25)',value:'-₹1,850 L',sub:'Cash reduced',cls:'red'},
+          {label:'Cash (Dec-25)',value:'₹1,006 L',sub:'Current accounts',cls:''}
+        ],
+        charts:[
+          {type:'line',title:'Cash + Bank Balances — Monthly (₹ L)',sub:'Total liquid assets each month',tall:false,rupee:true,
+           labels:M,
+           datasets:[{label:'Liquid Assets',data:[2894,3452,3261,3208,2722,5836,5432,4965,11987],color:'#0F7B8B',fill:true}]},
+          {type:'bar',title:'Cash Flow Summary — FY25 (₹ L)',sub:'Operating, Investing, Financing',tall:false,rupee:true,
+           labels:['Operating','Investing','Financing','Net Change'],
+           datasets:[{label:'₹ Lakhs',data:[-1796,489,-542,-1850]}]}
+        ]
+      },
+      answer:`<strong>💧 Cash Flow & Liquidity</strong><br><br>
+<strong>FY2024-25 (₹ L):</strong><br>
+• Operating: <strong>₹(1,796) L</strong> — negative (normal: net loan disbursements)<br>
+• Investing: <strong>+₹489 L</strong> — FD maturities & investment returns<br>
+• Financing: <strong>₹(542) L</strong> — net borrowing repayments<br>
+• Net Change: <strong>₹(1,850) L</strong><br><br>
+<strong>Liquidity (December 2025):</strong><br>
+• Cash: ₹1,006 L | Bank Balances: <strong>₹10,981 L</strong><br>
+• <strong>Total Liquid: ₹11,987 L (₹119.87 Cr) ✅ Comfortable</strong><br><br>
+📌 Large jump in Dec-25 liquidity (from ₹4,965 L to ₹11,987 L) — due to rights issue proceeds received`
+    };
+  }
+
+  // ── BOARD SUMMARY ──
+  if (lq.match(/board|summary|overview|overall|highlight|health|perform|status/)) {
+    return {
+      section:'overview', ctxText:'📊 Full board overview highlighted', ctxActive:true,
+      visual:{
+        title:'📊 CIHL Board Summary — December 2025',
+        kpis:[
+          {label:'Loan Book (Gross)',value:'₹391.88 Cr',sub:'NPA: 0.70% ✅',cls:'green'},
+          {label:'YTD Revenue',value:'₹4,779 L',sub:'Apr–Dec 2025',cls:''},
+          {label:'YTD PAT',value:'-₹1,794 L',sub:'Loss — emp costs 🔴',cls:'red'},
+          {label:'CRAR',value:'54.61%',sub:'vs 15% min ✅',cls:'green'},
+          {label:'Net Worth',value:'₹304.85 Cr',sub:'Post rights issue',cls:'green'},
+          {label:'Borrowings',value:'₹236.95 Cr',sub:'Down ₹74 Cr ✅',cls:'green'}
+        ],
+        charts:[
+          {type:'line',title:'Revenue vs Expenses — YTD Cumulative (₹ L)',sub:'Expense breach visible from Aug-25',tall:false,rupee:true,
+           labels:M,
+           datasets:[
+             {label:'Revenue',data:[491,1231,1716,2186,2683,3174,3699,4206,4779],color:'#12B981',fill:false},
+             {label:'Expenses',data:[534,1154,1623,2182,2888,4123,4828,5485,6314],color:'#C0392B',fill:false}
+           ]},
+          {type:'bar',title:'Loan Book vs Borrowings (₹ L)',sub:'Monthly — book stable, borrowings falling',tall:false,rupee:true,
+           labels:M,
+           datasets:[
+             {label:'Loan Book',data:[39599,38030,37681,37242,37562,38617,39245,38623,39188],color:'#0D1B2ACC',fill:false},
+             {label:'Borrowings',data:[29961,28799,28182,27248,26859,25444,25216,23774,23695],color:'#C0392BCC',fill:false}
+           ]},
+          {type:'doughnut',title:'Asset Mix — Dec 2025',sub:'Total ₹561.24 Cr',
+           labels:['Loans','Bank Bal','Investments','Other'],
+           data:[38364,10981,2614,4165],
+           colors:['#0D1B2A','#0F7B8B','#C9930A','#94A3B8']}
+        ]
+      },
+      answer:`<strong>📊 CIHL Board Financial Summary — December 2025</strong><br><br>
+<strong>1. Loan Book ✅</strong> ₹391.88 Cr gross | NPA 0.70% | 97% Stage 1<br><br>
+<strong>2. Revenue 📈</strong> ₹4,779 L YTD | Dec interest run-rate ₹529 L/month (improving)<br><br>
+<strong>3. Profitability 🔴</strong> FY25: +₹278 L | FY26 YTD: -₹1,794 L<br>Employee costs (₹2,814 L = 58.9% of revenue) are the primary driver<br><br>
+<strong>4. Capital 🛡️</strong> CRAR 54.61% | Net Worth ₹304.85 Cr | Rights issue ₹101 Cr completed Dec-25<br><br>
+<strong>5. Borrowings 📉</strong> ₹236.95 Cr | ₹74 Cr repaid in 9 months | 0.78× leverage<br><br>
+<strong>6. Liquidity ✅</strong> ₹119.87 Cr | Large jump in Dec due to rights issue proceeds<br><br>
+<strong>7. Compliance ✅</strong> All RBI/NHB norms met | Zero contingent liabilities`
+    };
+  }
+
+  // DEFAULT
+  return {
+    section:'overview', ctxText:'📊 Overview — key metrics shown', ctxActive:false,
+    visual:null,
+    answer:`<strong>Here's a quick snapshot of CIHL financials:</strong><br><br>
+• <strong>Loan Book:</strong> ₹391.88 Cr | NPA: 0.70% ✅<br>
+• <strong>YTD Revenue:</strong> ₹4,778.68 L (Apr–Dec 2025)<br>
+• <strong>YTD PAT:</strong> ₹(1,793.78) L — Loss (employee costs)<br>
+• <strong>CRAR:</strong> 54.61% ✅ | <strong>Net Worth:</strong> ₹304.85 Cr<br>
+• <strong>Borrowings:</strong> ₹236.95 Cr (reducing) | <strong>Liquidity:</strong> ₹119.87 Cr ✅<br><br>
+Try asking: 👥 Employee costs | 📋 Loan book | 🛡️ CRAR | 📈 P&L | 🏦 Balance Sheet | 💧 Cash Flow | 📊 Board summary`
+  };
+}
+
+// ══════════════════════════════════════════
+// DYNAMIC CHART REGISTRY
+// ══════════════════════════════════════════
+const dynCharts = {};
+function destroyDynChart(id) {
+  if (dynCharts[id]) { dynCharts[id].destroy(); delete dynCharts[id]; }
+}
+function mkDynChart(id, cfg) {
+  destroyDynChart(id);
+  const el = document.getElementById(id);
+  if (!el) return;
+  dynCharts[id] = new Chart(el.getContext('2d'), cfg);
+}
+
+window.closeDynPanel = function() {
+  const p = document.getElementById('dynPanel');
+  if (p) p.classList.remove('visible');
+  Object.keys(dynCharts).forEach(k => destroyDynChart(k));
+};
+
+// ══════════════════════════════════════════
+// DASHBOARD UPDATE FUNCTION
+// ══════════════════════════════════════════
+function updateDashboard(response) {
+  const MONTHS = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const C = { navy:'#0D1B2A', teal:'#0F7B8B', teal2:'#13A3B8', gold:'#C9930A', red:'#C0392B', green:'#12B981', muted:'#94A3B8' };
+
+  // 1. Switch section tab
+  const sec = response.section || 'overview';
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const targetSec = document.getElementById('section-' + sec);
+  if (targetSec) { targetSec.classList.add('active'); }
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    if (t.getAttribute('onclick') && t.getAttribute('onclick').includes("'" + sec + "'"))
+      t.classList.add('active');
+  });
+  if (typeof initChartsForSection === 'function')
+    setTimeout(() => initChartsForSection(sec), 80);
+
+  // 2. Context bar
+  const ctxBar = document.getElementById('ctxBar');
+  const ctxText = document.getElementById('ctxText');
+  if (ctxBar && ctxText) {
+    ctxText.textContent = response.ctxText || '';
+    ctxBar.className = 'context-bar' + (response.ctxActive ? ' active' : '');
+  }
+
+  // 3. Build dynamic panel
+  if (!response.visual) return;
+  const V = response.visual;
+  const panel = document.getElementById('dynPanel');
+  const kpiRow = document.getElementById('dynKpiRow');
+  const chartRow = document.getElementById('dynChartRow');
+  const titleEl = document.getElementById('dynPanelTitle');
+  if (!panel) return;
+
+  // Destroy old charts
+  Object.keys(dynCharts).forEach(k => destroyDynChart(k));
+
+  // Title
+  titleEl.textContent = V.title;
+
+  // KPI cells
+  kpiRow.innerHTML = V.kpis.map(k =>
+    `<div class="dyn-kpi-cell ${k.cls||''}">
+       <div class="dk-lbl">${k.label}</div>
+       <div class="dk-val">${k.value}</div>
+       <div class="dk-sub">${k.sub}</div>
+     </div>`
+  ).join('');
+
+  // Chart boxes — build HTML first, then render charts
+  const cols = V.charts.length === 1 ? 'cols-1' : V.charts.length === 2 ? 'cols-2' : 'cols-3';
+  chartRow.className = 'dyn-chart-row ' + cols;
+  chartRow.innerHTML = V.charts.map((ch, i) =>
+    `<div class="dyn-chart-box">
+       <h5>${ch.title}</h5>
+       <p>${ch.sub}</p>
+       <div class="dyn-chart-wrap${ch.tall?' tall':''}">
+         <canvas id="dync${i}"></canvas>
+       </div>
+     </div>`
+  ).join('');
+
+  panel.classList.add('visible');
+
+  // Scroll dynPanel into view in dash pane
+  const dp = document.getElementById('dashPane');
+  if (dp) { setTimeout(() => { dp.scrollTop = 0; }, 50); }
+
+  // Render each chart after DOM settles
+  setTimeout(() => {
+    V.charts.forEach((ch, i) => {
+      const id = 'dync' + i;
+      if (ch.type === 'bar') {
+        mkDynChart(id, {
+          type: 'bar',
+          data: { labels: ch.labels, datasets: ch.datasets.map(ds => ({
+            label: ds.label, data: ds.data,
+            backgroundColor: ds.colors || ds.data.map(v => v >= 0 ? C.teal+'CC' : C.red+'CC'),
+            borderColor: ds.colors || ds.data.map(v => v >= 0 ? C.teal : C.red),
+            borderWidth: 1.5, borderRadius: 5
+          }))},
+          options: { responsive:true, maintainAspectRatio:false,
+            plugins:{ legend:{ display: ch.datasets.length > 1, labels:{font:{size:10}, padding:8} } },
+            scales:{ y:{ grid:{color:'#E2E8F0'}, ticks:{font:{size:10}, callback: v => ch.rupee ? '₹'+v : v} },
+                     x:{ grid:{display:false}, ticks:{font:{size:10}} } } }
+        });
+      } else if (ch.type === 'line') {
+        mkDynChart(id, {
+          type: 'line',
+          data: { labels: ch.labels, datasets: ch.datasets.map(ds => ({
+            label: ds.label, data: ds.data,
+            borderColor: ds.color || C.teal, backgroundColor: (ds.color||C.teal)+'22',
+            borderWidth: 2.5, pointRadius: 4, pointHoverRadius: 6,
+            tension: 0.4, fill: ds.fill !== false
+          }))},
+          options: { responsive:true, maintainAspectRatio:false,
+            plugins:{ legend:{ display: ch.datasets.length > 1, labels:{font:{size:10}, padding:8} } },
+            scales:{ y:{ grid:{color:'#E2E8F0'}, ticks:{font:{size:10}, callback: v => ch.rupee ? '₹'+v+'L' : v+'%'} },
+                     x:{ grid:{display:false}, ticks:{font:{size:10}} } } }
+        });
+      } else if (ch.type === 'doughnut') {
+        mkDynChart(id, {
+          type: 'doughnut',
+          data: { labels: ch.labels, datasets:[{ data: ch.data,
+            backgroundColor: ch.colors || [C.navy,C.teal,C.gold,C.green,C.muted,C.red],
+            borderWidth: 2, borderColor:'#fff', hoverOffset:6 }]},
+          options: { responsive:true, maintainAspectRatio:false, cutout:'62%',
+            plugins:{ legend:{ position:'bottom', labels:{font:{size:10}, padding:8, boxWidth:10} } } }
+        });
+      }
+    });
+  }, 80);
+}
+
+// ══════════════════════════════════════════
+// UI ENGINE
+// ══════════════════════════════════════════
+let busy = false;
+
+function getTime() {
+  return new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+}
+
+function addMsg(role, html) {
+  const box = document.getElementById('spMsgs');
+  const d = document.createElement('div');
+  d.className = 'pmrow ' + role;
+  const av = role === 'bot' ? '<div class="pmav">🏦</div>' : '<div class="pmav">You</div>';
+  d.innerHTML = `${av}<div><div class="pmbub">${html}</div><div class="pmtime">${getTime()}</div></div>`;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function showTyping() {
+  const box = document.getElementById('spMsgs');
+  const d = document.createElement('div');
+  d.id = 'spTyping'; d.className = 'ptrow';
+  d.innerHTML = '<div class="pmav" style="width:28px;height:28px;background:linear-gradient(135deg,#0F7B8B,#13A3B8);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;">🏦</div><div class="ptdots"><span></span><span></span><span></span></div>';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('spTyping');
+  if (el) el.remove();
+}
+
+function doAsk(text) {
+  if (busy || !text.trim()) return;
+  busy = true;
+  document.getElementById('spSend').disabled = true;
+
+  const safe = text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  addMsg('user', safe);
+  showTyping();
+
+  setTimeout(function() {
+    hideTyping();
+    const response = getResponse(text);
+    // Update dashboard FIRST (before answer appears)
+    updateDashboard(response);
+    // Then show answer
+    addMsg('bot', response.answer);
+    busy = false;
+    document.getElementById('spSend').disabled = false;
+  }, 400 + Math.random() * 300);
+}
+
+// Public handlers
+window.spAsk = function(q) { doAsk(q); };
+window.spSend = function() {
+  const inp = document.getElementById('spInp');
+  const val = inp.value.trim();
+  if (!val || busy) return;
+  inp.value = ''; inp.style.height = 'auto';
+  doAsk(val);
+};
+window.spKey = function(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); window.spSend(); }
+};
+window.spResize = function(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 80) + 'px';
+};
+
+})();
+</script>
+
+</body>
+</html>
